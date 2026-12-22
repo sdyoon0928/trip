@@ -1,0 +1,9 @@
+# 개인 여행 원본 (호텔·일정·이름 등 개인정보 포함) — 컴퓨터에만 두고 GitHub에는 올리지 않아요.
+# 올리고 싶으면 아래 줄을 지우세요.
+brochure/
+
+# 컴퓨터가 만드는 쓸모없는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
