@@ -131,6 +131,17 @@ select.in{appearance:auto}
 .mi .jp{font-size:30px;font-weight:700;line-height:1.3}
 .mi .k{color:var(--brand);font-size:21px;font-weight:700}
 .mi p{margin:4px 0 12px;color:var(--soft);font-size:17px}
+/* 부위 그림 */
+.fig .ft{font-size:21px}.fig p{margin:2px 0 12px;font-size:16px}
+.figbox{position:relative;width:100%;overflow:hidden;border-radius:12px;background:#FFFDF6;color:#2A211B}
+.figin{position:absolute;left:0;top:0;width:682px;transform-origin:0 0}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.legend button{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:8px;align-items:center;text-align:left;min-height:52px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+.legend i,.mi .no{grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:15px;background:var(--brand);color:#fff;font-style:normal;font-weight:900;font-size:15px}
+.legend .jp{font-size:16px;font-weight:700}.legend span:last-child{font-size:14px;color:var(--soft)}
+.mi{position:relative;scroll-margin-top:90px}.mi .no{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:18px;font-size:17px}
+.mi.hit{animation:hit 1.6s}
+@keyframes hit{0%,40%{border-color:var(--brand);box-shadow:0 0 0 4px var(--cream)}}
 /* 긴급 */
 .em{border-color:var(--red);border-width:3px}
 .em .lead{color:var(--red);font-size:18px;font-weight:700}
@@ -158,6 +169,108 @@ select.in{appearance:auto}
   <div class="body"><div class="bj jp" id="bigJp" lang="ja"></div><div class="bk" id="bigKo"></div><div class="br" id="bigRd"></div><button class="say" id="bigSay">🔊 소리로 듣기</button><div class="br" id="bigMsg" role="status" style="font-size:16px"></div></div>
   <div class="nav"><button class="btn" id="bigPrev">◀ 이전</button><button class="btn main" id="bigNext">다음 ▶</button></div>
 </div>
+
+<!-- 메뉴판 부위 그림 (오사카 브로셔 11·14쪽 그림을 그대로 사용) -->
+<template id="fig-꼬치"><div style="position: relative; width: 682px; height: 520px; flex-shrink: 0">
+<svg width="682" height="520" viewBox="0 0 680 520" role="img" aria-label="귀여운 닭 그림. 목, 가슴, 연골, 날개 끝, 다리, 꼬리 뿌리에 색 동그라미로 부위를 표시했어요">
+<g fill="#FFFDF6" stroke="#2A211B" stroke-width="3" stroke-linejoin="round">
+<path d="M528 236 Q548 150 596 112 Q604 170 560 246 Z"></path>
+<path d="M536 250 Q580 170 626 160 Q614 220 556 268 Z"></path>
+<path d="M538 272 Q590 230 622 236 Q604 276 548 292 Z"></path>
+</g>
+<path d="M552 210 Q570 170 590 140 M560 240 Q590 200 612 182 M560 274 Q590 256 610 250" fill="none" stroke="#D9C9A8" stroke-width="2" stroke-linecap="round"></path>
+<g stroke="#E39A2D" stroke-width="7" stroke-linecap="round" fill="none">
+<path d="M372 426 L364 494 M364 494 L342 504 M364 494 L368 510 M364 494 L386 504"></path>
+<path d="M426 426 L432 494 M432 494 L410 504 M432 494 L436 510 M432 494 L454 504"></path>
+</g>
+<g fill="#2A211B" stroke="#2A211B" stroke-width="6"><circle cx="150" cy="170" r="72"></circle><ellipse cx="205" cy="255" rx="58" ry="80" transform="rotate(-25 205 255)"></ellipse><path d="M200 255 C200 175 290 150 380 155 C470 160 535 200 545 260 C555 340 490 425 390 432 C290 440 215 395 205 330 C200 300 200 280 200 255 Z"></path></g>
+<g fill="#FFFDF6"><circle cx="150" cy="170" r="72"></circle><ellipse cx="205" cy="255" rx="58" ry="80" transform="rotate(-25 205 255)"></ellipse><path d="M200 255 C200 175 290 150 380 155 C470 160 535 200 545 260 C555 340 490 425 390 432 C290 440 215 395 205 330 C200 300 200 280 200 255 Z"></path></g>
+<path d="M112 112 Q112 80 134 98 Q142 70 162 96 Q178 76 190 112 Z" fill="#E2483D" stroke="#2A211B" stroke-width="2.5" stroke-linejoin="round"></path>
+<path d="M82 164 L48 178 L82 192 Z" fill="#F2B53D" stroke="#2A211B" stroke-width="2.5" stroke-linejoin="round"></path>
+<path d="M88 196 Q82 226 98 228 Q110 214 100 196 Z" fill="#E2483D" stroke="#2A211B" stroke-width="2"></path>
+<circle cx="120" cy="158" r="12" fill="#1C140F"></circle><circle cx="124" cy="153" r="4.5" fill="#FFFFFF"></circle>
+<ellipse cx="140" cy="196" rx="12" ry="7" fill="#F28B82" opacity="0.8"></ellipse>
+<path d="M300 252 C330 214 432 214 472 250 C492 270 482 300 458 306 L474 322 L442 320 L452 338 L412 326 C360 322 310 302 300 272 Z" fill="#F6EEDC" stroke="#2A211B" stroke-width="2.5" stroke-linejoin="round"></path>
+<path d="M330 262 Q390 248 450 268 M326 282 Q386 272 446 292" fill="none" stroke="#D9C9A8" stroke-width="2" stroke-linecap="round"></path>
+<g stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 4">
+<ellipse cx="205" cy="268" rx="32" ry="46" transform="rotate(20 205 268)" fill="#F2994A" fill-opacity="0.42"></ellipse>
+<ellipse cx="262" cy="350" rx="48" ry="42" fill="#E9B340" fill-opacity="0.42"></ellipse>
+<ellipse cx="300" cy="410" rx="24" ry="11" fill="#6F9CCB" fill-opacity="0.55"></ellipse>
+<ellipse cx="450" cy="316" rx="26" ry="20" fill="#E35B5B" fill-opacity="0.42"></ellipse>
+<ellipse cx="400" cy="382" rx="60" ry="38" fill="#7FAF5E" fill-opacity="0.42"></ellipse>
+<ellipse cx="528" cy="266" rx="22" ry="28" fill="#8E6CC0" fill-opacity="0.42"></ellipse>
+</g>
+<g stroke="#2A211B" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+<path d="M352 158 L330 98"></path><path d="M528 252 L502 86"></path><path d="M190 266 L124 282"></path>
+<path d="M248 352 L124 372"></path><path d="M290 414 L124 460"></path><path d="M466 318 L558 322"></path><path d="M440 386 L558 400"></path>
+</g>
+</svg>
+<span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 339px; top: 145px">4</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 192px; top: 255px">9</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 249px; top: 337px">5</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #23395B; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 287px; top: 397px">12</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 439px; top: 303px">6</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 387px; top: 371px">2</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 515px; top: 253px">8</span>
+<div style="position: absolute; left: 262px; top: 50px; width: 136px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #2A211B; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #C23A22">4</span> 皮</span><span style="font-size: 13px; font-weight: 700">껍질 · 몸 전체</span></div>
+<div style="position: absolute; left: 440px; top: 40px; width: 128px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #8E6CC0; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #C23A22">8</span> ぼんじり</span><span style="font-size: 13px; font-weight: 700">꼬리 뿌리 살</span></div>
+<div style="position: absolute; left: 0px; top: 260px; width: 124px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #E39A5F; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #C23A22">9</span> せせり</span><span style="font-size: 13px; font-weight: 700">목살</span></div>
+<div style="position: absolute; left: 0px; top: 350px; width: 124px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #D9B24A; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #C23A22">5</span> ささみ</span><span style="font-size: 13px; font-weight: 700">가슴 안쪽 안심</span></div>
+<div style="position: absolute; left: 0px; top: 438px; width: 124px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #6F9CCB; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #23395B">12</span> なんこつ</span><span style="font-size: 13px; font-weight: 700">가슴뼈 끝 연골</span></div>
+<div style="position: absolute; left: 558px; top: 300px; width: 124px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #D9786E; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #C23A22">6</span> 手羽先</span><span style="font-size: 13px; font-weight: 700">날개 끝</span></div>
+<div style="position: absolute; left: 558px; top: 378px; width: 124px; padding: 6px 10px; box-sizing: border-box; background: #FFFDF6; border: 2px solid #7FAF5E; border-radius: 8px; display: flex; flex-direction: column"><span style="font-family: 'Noto Sans JP', sans-serif; font-size: 16px; font-weight: 700"><span style="color: #C23A22">2</span> もも</span><span style="font-size: 13px; font-weight: 700">다리살</span></div>
+</div></template>
+<template id="fig-야키니쿠"><div style="position: relative; width: 682px; height: 500px; flex-shrink: 0">
+<svg width="682" height="500" viewBox="0 0 680 500" role="img" aria-label="소 그림. 몸을 등·어깨·갈비 칸과 가운데 몸속 칸으로 나누고 12개 부위에 번호를 붙였어요">
+<defs><clipPath id="cow-cut"><path d="M200 185 C230 150 310 140 390 150 C470 142 545 150 578 186 C600 212 600 262 592 300 C584 336 566 352 540 354 L300 354 C270 360 230 356 212 340 C192 322 186 290 186 258 C186 225 190 200 200 185 Z"></path></clipPath></defs>
+<path d="M588 204 Q624 244 614 316" fill="none" stroke="#3E322C" stroke-width="7" stroke-linecap="round"></path>
+<ellipse cx="614" cy="326" rx="10" ry="14" fill="#1A120E"></ellipse>
+<g fill="#3E322C" stroke="#1A120E" stroke-width="3"><rect x="228" y="318" width="34" height="126" rx="14"></rect><rect x="272" y="318" width="34" height="126" rx="14"></rect><rect x="488" y="318" width="34" height="126" rx="14"></rect><rect x="532" y="318" width="34" height="126" rx="14"></rect></g>
+<g fill="#1A120E"><rect x="226" y="438" width="38" height="15" rx="6"></rect><rect x="270" y="438" width="38" height="15" rx="6"></rect><rect x="486" y="438" width="38" height="15" rx="6"></rect><rect x="530" y="438" width="38" height="15" rx="6"></rect></g>
+<g fill="#1A120E" stroke="#1A120E" stroke-width="6"><path d="M200 185 C230 150 310 140 390 150 C470 142 545 150 578 186 C600 212 600 262 592 300 C584 336 566 352 540 354 L300 354 C270 360 230 356 212 340 C192 322 186 290 186 258 C186 225 190 200 200 185 Z"></path><path d="M150 168 C175 150 205 160 215 190 L226 320 C200 322 170 300 160 270 Z"></path><ellipse cx="112" cy="208" rx="58" ry="60"></ellipse></g>
+<g fill="#3E322C"><path d="M200 185 C230 150 310 140 390 150 C470 142 545 150 578 186 C600 212 600 262 592 300 C584 336 566 352 540 354 L300 354 C270 360 230 356 212 340 C192 322 186 290 186 258 C186 225 190 200 200 185 Z"></path><path d="M150 168 C175 150 205 160 215 190 L226 320 C200 322 170 300 160 270 Z"></path><ellipse cx="112" cy="208" rx="58" ry="60"></ellipse></g>
+<g clip-path="url(#cow-cut)">
+<rect x="186" y="140" width="120" height="75" fill="#F7B07A"></rect>
+<rect x="306" y="140" width="214" height="75" fill="#F2D06B"></rect>
+<rect x="186" y="215" width="400" height="85" fill="#FBF2E4"></rect>
+<rect x="300" y="300" width="220" height="60" fill="#F49A93"></rect>
+</g>
+<path d="M306 150 V215 M520 150 V354 M186 215 H596 M186 300 H596 M300 300 V354" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 4" fill="none"></path>
+<path d="M200 185 C230 150 310 140 390 150 C470 142 545 150 578 186 C600 212 600 262 592 300 C584 336 566 352 540 354 L300 354 C270 360 230 356 212 340 C192 322 186 290 186 258 C186 225 190 200 200 185 Z" fill="none" stroke="#1A120E" stroke-width="3"></path>
+<path d="M225 270 L212 256 Q208 246 216 244 Q222 244 225 250 Q228 244 234 244 Q242 246 238 256 Z" fill="#C23A22" stroke="#1A120E" stroke-width="1.5"></path>
+<ellipse cx="268" cy="258" rx="20" ry="12" fill="#8E3B2E" stroke="#1A120E" stroke-width="1.5"></ellipse>
+<path d="M300 220 Q316 258 300 296" fill="none" stroke="#C9566B" stroke-width="9" stroke-linecap="round"></path>
+<ellipse cx="350" cy="258" rx="30" ry="24" fill="#EFE3CF" stroke="#1A120E" stroke-width="1.5"></ellipse>
+<path d="M338 254 Q350 262 362 254" fill="none" stroke="#B9A47E" stroke-width="1.5"></path>
+<rect x="396" y="240" width="34" height="36" rx="8" fill="#8A827B" stroke="#1A120E" stroke-width="1.5"></rect>
+<path d="M404 244 V272 M412 244 V272 M420 244 V272" stroke="#5A534E" stroke-width="1.5"></path>
+<path d="M448 250 Q456 238 464 250 Q472 262 480 250 Q488 238 494 252 Q496 268 482 270 Q470 272 462 266 Q452 262 448 270" fill="none" stroke="#E39AA0" stroke-width="5" stroke-linecap="round"></path>
+<path d="M516 262 Q530 242 546 262 Q562 282 578 262" fill="none" stroke="#D98A7E" stroke-width="12" stroke-linecap="round"></path>
+<path d="M76 164 Q56 140 64 116 Q80 140 96 152 Z" fill="#F3E7CF" stroke="#1A120E" stroke-width="2.5" stroke-linejoin="round"></path>
+<path d="M148 164 Q168 140 160 116 Q144 140 128 152 Z" fill="#F3E7CF" stroke="#1A120E" stroke-width="2.5" stroke-linejoin="round"></path>
+<ellipse cx="52" cy="182" rx="26" ry="12" fill="#3E322C" stroke="#1A120E" stroke-width="2.5" transform="rotate(-18 52 182)"></ellipse>
+<ellipse cx="172" cy="182" rx="26" ry="12" fill="#3E322C" stroke="#1A120E" stroke-width="2.5" transform="rotate(18 172 182)"></ellipse>
+<ellipse cx="52" cy="182" rx="14" ry="5" fill="#F2A7A0" transform="rotate(-18 52 182)"></ellipse>
+<ellipse cx="172" cy="182" rx="14" ry="5" fill="#F2A7A0" transform="rotate(18 172 182)"></ellipse>
+<path d="M98 152 Q106 138 114 152 Q122 138 128 154" fill="none" stroke="#1A120E" stroke-width="3.5" stroke-linecap="round"></path>
+<circle cx="90" cy="200" r="13" fill="#FFFFFF"></circle><circle cx="136" cy="200" r="13" fill="#FFFFFF"></circle>
+<circle cx="92" cy="203" r="7.5" fill="#1A120E"></circle><circle cx="134" cy="203" r="7.5" fill="#1A120E"></circle>
+<circle cx="95" cy="199" r="3" fill="#FFFFFF"></circle><circle cx="137" cy="199" r="3" fill="#FFFFFF"></circle>
+<ellipse cx="68" cy="228" rx="9" ry="5.5" fill="#F28B82" opacity="0.85"></ellipse><ellipse cx="158" cy="228" rx="9" ry="5.5" fill="#F28B82" opacity="0.85"></ellipse>
+<ellipse cx="112" cy="250" rx="46" ry="28" fill="#E8C2B0" stroke="#1A120E" stroke-width="2.5"></ellipse>
+<ellipse cx="96" cy="246" rx="5" ry="7" fill="#8A4B40"></ellipse><ellipse cx="128" cy="246" rx="5" ry="7" fill="#8A4B40"></ellipse>
+<path d="M98 264 Q112 272 126 264" fill="none" stroke="#1A120E" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M104 268 Q102 296 116 298 Q130 298 126 268 Z" fill="#EE7F92" stroke="#1A120E" stroke-width="2.5"></path>
+<g transform="translate(40 382)">
+<rect x="0" y="0" width="150" height="104" rx="12" fill="#FBF4E4" stroke="#C9B48E" stroke-width="2" stroke-dasharray="6 4"></rect>
+<path d="M44 26 L36 12 L54 22 Z M106 26 L114 12 L96 22 Z" fill="#F2A7B4" stroke="#2A211B" stroke-width="1.5"></path>
+<ellipse cx="75" cy="44" rx="34" ry="26" fill="#F7BFC8" stroke="#2A211B" stroke-width="2"></ellipse>
+<rect x="41" y="66" width="68" height="14" rx="5" fill="#E9B340" stroke="#2A211B" stroke-width="1.5"></rect>
+<ellipse cx="75" cy="50" rx="12" ry="8" fill="#F2A7B4" stroke="#2A211B" stroke-width="1.5"></ellipse>
+<circle cx="71" cy="50" r="2" fill="#2A211B"></circle><circle cx="79" cy="50" r="2" fill="#2A211B"></circle>
+<circle cx="62" cy="38" r="3" fill="#2A211B"></circle><circle cx="88" cy="38" r="3" fill="#2A211B"></circle>
+<text x="75" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#2A211B">돼지 · 노란 목 부분</text>
+</g>
+</svg>
+<span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 103px; top: 289px">1</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 233px; top: 165px">5</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 400px; top: 165px">3</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 397px; top: 317px">2</span>
+<span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 212px; top: 219px">12</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 255px; top: 271px">11</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 293px; top: 219px">4</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 337px; top: 271px">9</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 400px; top: 217px">10</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 457px; top: 271px">7</span><span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 535px; top: 219px">8</span>
+<span style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #C23A22; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 0 0 1.5px #2A211B; left: 142px; top: 443px">6</span>
+<span style="position: absolute; left: 220px; top: 470px; font-size: 13px; color: #4F443A">크림색 칸 = 몸속(내장) · 갈색 = 메뉴판에 없는 부위</span>
+</div></template>
 
 <script>
 {
@@ -199,8 +312,9 @@ const MENU={
  '초밥':[['まぐろ','마구로','참치','붉은 살 참치예요. 가장 기본이에요.'],['サーモン','사-몬','연어','부드럽고 고소해요.'],['えび','에비','새우','익힌 새우가 많아요.'],['いか','이카','오징어','쫄깃해요.'],['たまご','타마고','달걀말이','달콤한 달걀말이 초밥이에요.'],['うなぎ','우나기','장어','달짝지근한 소스를 발라 구웠어요.'],['いくら','이쿠라','연어알','톡톡 터지는 짭짤한 맛이에요.']],
  '라멘':[['とんこつ','톤코츠','돼지뼈 육수','뽀얗고 진한 국물이에요.'],['しょうゆ','쇼-유','간장 맛','맑고 깔끔한 국물이에요.'],['みそ','미소','된장 맛','구수하고 진해요.'],['しお','시오','소금 맛','가장 담백해요.'],['替え玉','카에다마','면 추가','국물은 두고 면만 더 받아요.']],
  '돈카츠':[['ロースかつ','로-스카츠','등심 돈카츠','기름기가 있어 고소해요.'],['ヒレかつ','히레카츠','안심 돈카츠','기름기가 적고 부드러워요.'],['牛かつ','규-카츠','소고기 커틀릿','겉만 튀겨 속이 붉어요. 돌판에 더 구워 먹어요.'],['ご飯おかわり','고항 오카와리','밥 더 주세요','밥을 한 번 더 받아요.']],
- '야키니쿠':[['カルビ','카루비','갈비살','기름기가 많아 고소해요.'],['ロース','로-스','등심','담백한 살코기예요.'],['タン','탄','소 혀','얇게 썰어 소금·레몬으로 먹어요.'],['ハラミ','하라미','안창살','부드럽고 진한 맛이에요.'],['ホルモン','호루몬','곱창','쫄깃한 내장 구이예요.']],
- '꼬치':[['ねぎま','네기마','닭고기 + 대파','가장 기본 꼬치예요.'],['もも','모모','닭다리살','쫄깃하고 육즙이 많아요.'],['つくね','츠쿠네','닭고기 완자','달걀노른자에 찍어 먹기도 해요.'],['かわ','카와','닭 껍질','바삭하고 고소해요.'],['ささみ','사사미','닭가슴살','담백해요. 와사비를 곁들여요.']]
+ // 야키니쿠·꼬치의 마지막 숫자 = 부위 그림의 번호
+ '야키니쿠':[['タン','탄','우설 (소 혀)','얇게 썰어 소금·레몬으로 먹어요.',1],['カルビ','카루비','갈빗살','기름이 많아 고소해요.',2],['ロース','로-스','등심','담백한 살코기예요.',3],['ハラミ','하라미','안창살','부드럽고 진한 맛이에요.',4],['ミスジ','미스지','부채살 (어깨)','마블링이 고와 부드러워요.',5],['豚トロ','톤토로','돼지 항정살','돼지고기예요. 쫄깃하고 고소해요.',6],['ホルモン','호루몬','곱창','쫄깃한 내장 구이예요.',7],['テッチャン','텟챤','대창','기름이 많고 고소해요.',8],['ミノ','미노','양 (첫째 위)','오독오독 씹혀요.',9],['センマイ','셈마이','천엽 (셋째 위)','데쳐서 양념에 찍어 먹어요.',10],['レバー','레바-','간','속까지 잘 익혀 드세요.',11],['ハツ','하츠','염통 (심장)','쫄깃하고 담백해요.',12]],
+ '꼬치':[['ねぎま','네기마','닭다리살 + 대파','가장 기본 꼬치예요.',1],['もも','모모','닭다리살','쫄깃하고 육즙이 많아요.',2],['つくね','츠쿠네','닭고기 완자','달걀노른자에 찍어 먹기도 해요.',3],['皮','카와','닭 껍질','바삭하고 고소해요.',4],['ささみ','사사미','가슴 안쪽 안심','담백해요. 와사비를 곁들여요.',5],['手羽先','테바사키','날개 끝','짭짤하게 구워 손으로 들고 먹어요.',6],['砂ずり','스나즈리','똥집','오독오독 씹혀요.',7],['ぼんじり','본지리','꼬리 뿌리 살','기름이 많아 고소해요.',8],['せせり','세세리','목살','쫄깃하고 탄력 있어요.',9],['ハツ','하츠','염통 (심장)','쫄깃하고 담백해요.',10],['レバー','레바-','간','부드럽고 진한 맛이에요.',11],['なんこつ','난코츠','연골','오독오독 씹혀요.',12]]
 };
 // ===== 데이터: 출발 전 준비 =====
 const PREP=[
@@ -402,10 +516,19 @@ function vPrep(){const done=PREP.filter((_,i)=>st.prep.includes(i)).length;head(
 
 // ===== 6. 메뉴판 =====
 let menuCat='초밥';
-function vMenu(){head('메뉴판','먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=MENU[menuCat];
+// 부위 그림이 있는 메뉴 (template 안의 그림을 화면 폭에 맞춰 줄여서 보여 줌)
+const FIG={'꼬치':{t:'닭 부위 그림',h:520},'야키니쿠':{t:'소 부위 그림',h:500}};
+function fitFig(){V.querySelectorAll('.figbox').forEach(b=>{b.firstElementChild.style.transform='scale('+(b.clientWidth/682)+')';});}
+addEventListener('resize',fitFig);
+function vMenu(){head('메뉴판','먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=MENU[menuCat],fig=FIG[menuCat];
  V.innerHTML=`<div class="chips">${Object.keys(MENU).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
-  ${list.map(([j,r,k,d],i)=>`<div class="card mi"><div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div><p>${d}</p><button class="btn" data-o="${i}">이거 주세요 (크게 보여주기)</button></div>`).join('')}`;
+  ${fig?`<div class="card fig"><b class="ft">${fig.t}</b><p class="muted">그림의 번호를 아래에서 누르면 그 메뉴로 가요.</p>
+   <div class="figbox" style="aspect-ratio:682/${fig.h}"><div class="figin" style="height:${fig.h}px"></div></div>
+   <div class="legend">${list.map(([j,r,k,d,n])=>`<button data-go="${n}"><i>${n}</i><span class="jp" lang="ja">${j}</span><span>${k}</span></button>`).join('')}</div></div>`:''}
+  ${list.map(([j,r,k,d,n],i)=>`<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div><p>${d}</p><button class="btn" data-o="${i}">이거 주세요 (크게 보여주기)</button></div>`).join('')}`;
+ if(fig){const tp=document.getElementById('fig-'+menuCat);if(tp)V.querySelector('.figin').appendChild(tp.content.cloneNode(true));fitFig();}
  V.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.m;vMenu();}));
+ V.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=$('mi-'+b.dataset.go);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');}));
  V.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>openBig(list.map(([j,r,k])=>[j+'を\nください。',k+' 주세요.',r+'오 쿠다사이']),+b.dataset.o,menuCat)));}
 
 // ===== 화면 바꾸기 (주소 # 기준) =====
