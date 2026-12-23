@@ -268,17 +268,21 @@ let gd={title:'',steps:[],i:0}; // title 제목, steps 단계들, i 지금 단�
 function openGuide(g){gd={i:0,...g};showGuide();$('guide').classList.remove('hide');document.body.style.overflow='hidden';$('gClose').focus();}
 function openPrep(n){const [title,,steps]=prepList()[n];openGuide({title,steps,prep:n});}
 function openArrive(){openGuide({title:'공항에 도착하면',steps:[...ARRIVE,...city().arrive,ARRIVE_END]});}
+// 다른 사이트에서 찾을 버튼을 그림으로 보여 줌 (진짜 버튼으로 착각하지 않게 점선 상자 + 설명을 붙임)
+function showBtn(b){return `<div class="gb"><small>사이트에서 이걸 찾으세요</small><div>${b[1]?`<span>${b[0]}</span><b class="sel">${b[1]}</b>`:`<b>${b[0]}</b>`}</div></div>`;}
 function showGuide(){const x=gd.steps[gd.i],o=typeof x==='string'?{t:x}:x,last=gd.i===gd.steps.length-1,isPrep=gd.prep!==undefined;
  $('gTitle').textContent=gd.title;
  $('gBody').innerHTML=`<div class="gn">${gd.i+1} / ${gd.steps.length}</div>
   ${o.sign?`<div class="gs"><span class="jp" lang="ja">${o.sign[0]}</span><small>${o.sign[1]}</small></div>`:''}<div class="gt">${o.t}</div>
+  ${o.show?showBtn(o.show):''}
   ${o.link?`<a class="btn main" href="${o.link[1]}" target="_blank" rel="noopener">${o.link[0]}</a>`:''}
-  ${isPrep?'<button class="say" id="gAsk">가족에게 부탁하기</button><div class="br" id="gMsg" role="status" style="font-size:16px"></div>':''}`;
+  ${o.s?`<div class="gsm">${o.s}</div>`:''}
+  ${isPrep&&(gd.i===0||o.ask)?'<button class="say" id="gAsk">가족에게 부탁하기</button><div class="br" id="gMsg" role="status" style="font-size:16px"></div>':''}`;
  $('gBody').scrollTop=0;$('gAsk')?.addEventListener('click',askFamily);
  $('gPrev').disabled=gd.i===0;$('gNext').textContent=!last?'다음 ▶':isPrep?'다 했어요 ✓':'끝내기';}
 function closeGuide(){$('guide').classList.add('hide');document.body.style.overflow='';}
 // 준비 내용을 카톡·문자로 보내기. 보낼 사람은 휴대폰의 공유 창에서 직접 골라요 (개인정보는 넣지 않음)
-async function askFamily(){const text='[일본 여행 준비 부탁해요] '+gd.title+'\n'+gd.steps.map(x=>typeof x==='string'?{t:x}:x).map((o,i)=>(i+1)+'. '+o.t+(o.link?' '+o.link[1]:'')).join('\n');
+async function askFamily(){const text='[일본 여행 준비 부탁해요] '+gd.title+'\n'+gd.steps.map(x=>typeof x==='string'?{t:x}:x).map((o,i)=>(i+1)+'. '+o.t+(o.show?' → ['+o.show.join(' ')+']':'')+(o.s?' ('+o.s+')':'')+(o.link?' '+o.link[1]:'')).join('\n');
  if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e.name==='AbortError')return;}} // 사용자가 그냥 닫으면 아무것도 안 함
  try{await navigator.clipboard.writeText(text);$('gMsg').textContent='글을 복사했어요. 카톡에 붙여 넣어 보내세요.';}catch(e){$('gMsg').textContent='이 휴대폰에서는 보내기가 안 돼요. 이 화면을 가족에게 보여 주세요.';}}
 $('gClose').addEventListener('click',closeGuide);
