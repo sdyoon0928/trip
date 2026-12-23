@@ -6,7 +6,7 @@
    · PH     : 보여주기 카드 문장  ['일본어','한국어 뜻','읽는 법']
    · MENU   : 메뉴판             ['일본어','읽는 법','한국어','설명']
    · PREP   : 출발 전 준비        ['제목','설명']
-   · SAMPLE : 처음에 보이는 예시 일정
+   · CITY   : 도시별 내용 (예시 일정·교통 문장·준비 안내·영사관·도시를 알아보는 낱말)
    · 색     : 맨 위 <style>의 --brand(주황), --navy(남색), --red(긴급) 값
   같은 폴더의 manifest.webmanifest = 홈 화면 아이콘·이름, sw.js = 인터넷 없이 열기
 -->
@@ -158,7 +158,7 @@ select.in{appearance:auto}
 .tel{display:grid;place-items:center;min-height:88px;border-radius:18px;color:#fff;text-decoration:none;font-size:18px;font-weight:700;line-height:1.2}
 .tel strong{font-size:34px;font-weight:900}
 .num{font-size:19px;font-weight:500}
-.num a{color:var(--navy);font-weight:700}
+.num a{color:var(--navy);font-weight:700;white-space:nowrap} /* 전화번호가 두 줄로 잘리지 않게 */
 </style>
 
 <style>
@@ -304,11 +304,7 @@ const PH={
   ['大きいサイズはありますか？','큰 사이즈 있어요?','오-키이 사이즈와 아리마스카?'],['試着してもいいですか？','입어 봐도 돼요?','시챠쿠 시테모 이이데스카?'],
   ['袋はいりません。','봉투는 필요 없어요.','후쿠로와 이리마셍'],['袋をください。','봉투 주세요.','후쿠로오 쿠다사이'],
   ['カードで払います。','카드로 낼게요.','카-도데 하라이마스'],['レシートをください。','영수증 주세요.','레시-토오 쿠다사이']]},
- '교통':{jp:'交通',list:[
-  ['この住所まで行ってください。','이 주소로 가 주세요.','코노 쥬-쇼마데 잇테 쿠다사이'],['駅はどこですか？','역은 어디예요?','에키와 도코데스카?'],
-  ['この電車は難波に行きますか？','이 전철 난바에 가요?','코노 덴샤와 난바니 이키마스카?'],['切符売り場はどこですか？','표 사는 곳은 어디예요?','킷푸 우리바와 도코데스카?'],
-  ['乗り換えはどこですか？','갈아타는 곳은 어디예요?','노리카에와 도코데스카?'],['ICOCAにチャージしたいです。','교통카드를 충전하고 싶어요.','이코카니 챠-지 시타이데스'],
-  ['タクシー乗り場はどこですか？','택시 타는 곳은 어디예요?','타쿠시- 노리바와 도코데스카?'],['空港までいくらですか？','공항까지 얼마예요?','쿠-코-마데 이쿠라데스카?']]},
+ '교통':{jp:'交通',list:[]}, // 교통 문장은 도시마다 달라서 아래 CITY 안에 있어요
  '화장실':{jp:'トイレ',list:[
   ['トイレはどこですか？','화장실은 어디예요?','토이레와 도코데스카?'],['トイレを借りてもいいですか？','화장실 좀 써도 될까요?','토이레오 카리테모 이이데스카?'],
   ['紙がありません。','휴지가 없어요.','카미가 아리마셍'],['多目的トイレはありますか？','다목적(장애인) 화장실 있어요?','타모쿠테키 토이레와 아리마스카?']]},
@@ -335,23 +331,77 @@ const PREP=[
  ['여권과 입국 준비','여권 유효기간을 확인하고, Visit Japan Web(입국·세관 온라인 등록)을 미리 해 두면 공항에서 빨라요.'],
  ['돈 준비하기','현금은 조금만 엔화로 바꾸고 카드와 함께 가져가요. 작은 가게나 자판기는 현금만 받는 곳도 있어요.'],
  ['해외에서 쓰는 카드','해외 결제 수수료가 적은 카드(트래블카드 등)를 출발 전에 만들고, 앱에서 엔화를 충전해 둬요.'],
- ['교통카드','ICOCA 같은 교통카드 하나로 전철·버스·편의점을 쓸 수 있어요. 역 발매기에서 사거나 충전하고, 아이폰은 「지갑」 앱에 추가할 수도 있어요.'],
- ['공항에서 호텔까지','간사이공항에서 난바 쪽은 난카이 전철, 오사카·교토역 쪽은 JR이 편해요. 내릴 역과 갈아타는 역을 미리 적어 두세요.'],
+ null,null, // 4번 교통카드, 5번 공항에서 호텔까지 → 도시마다 달라서 아래 CITY의 prep에 있어요
  ['인터넷 (eSIM·와이파이)','eSIM이나 포켓 와이파이를 미리 준비하면 도착하자마자 지도와 이 앱을 쓸 수 있어요.']];
-// 예시 일정 (처음 쓸 때만 보임)
-const SAMPLE=[{d:1,t:'14:00',ko:'간사이공항 도착',jp:'関西国際空港',memo:'입국 후 교통카드 사기',s:1},{d:1,t:'19:00',ko:'도톤보리 저녁',jp:'道頓堀',memo:'난바역에서 걸어서 5분',s:1},
- {d:2,t:'09:00',ko:'구로몬 시장',jp:'黒門市場',memo:'아침 먹기 · 닛폰바시역에서 걸어서 3분',s:1},{d:2,t:'12:30',ko:'오사카성',jp:'大阪城',memo:'다니마치욘초메역에서 걸어서 15분',s:1}];
+// ===== 데이터: 도시별 내용 (새 도시는 아래 한 묶음을 복사해서 추가하면 돼요) =====
+//  ko·jp    : 도시 이름 / 길 찾기 검색어에 붙이는 일본어 이름
+//  words    : 이 낱말이 일정·호텔에 들어 있으면 이 도시로 알아봐요
+//  mode     : 길 찾기 방법 (transit=대중교통, 빈칸=구글 지도가 고름)
+//  transport: 「보여주기 > 교통」 문장   prep: 준비 4·5번 (extra=맨 뒤에 덧붙이는 준비)
+//  menu     : 이 도시에만 보이는 메뉴판   consul: 긴급 화면의 영사관
+//  sample   : 처음에 보이는 예시 일정     demo  : 「예시 글로 해 보기」에 들어가는 글
+const CITY={
+ osaka:{ko:'오사카',jp:'大阪',mode:'transit',ex:['오사카성','大阪城'],
+  words:/오사카|간사이|난바|도톤보리|우메다|신사이바시|구로몬|大阪|関西国際|難波|道頓堀|梅田|心斎橋|黒門|osaka|kansai|namba|umeda/gi,
+  transport:[
+  ['この住所まで行ってください。','이 주소로 가 주세요.','코노 쥬-쇼마데 잇테 쿠다사이'],['駅はどこですか？','역은 어디예요?','에키와 도코데스카?'],
+  ['この電車は難波に行きますか？','이 전철 난바에 가요?','코노 덴샤와 난바니 이키마스카?'],['切符売り場はどこですか？','표 사는 곳은 어디예요?','킷푸 우리바와 도코데스카?'],
+  ['乗り換えはどこですか？','갈아타는 곳은 어디예요?','노리카에와 도코데스카?'],['ICOCAにチャージしたいです。','교통카드를 충전하고 싶어요.','이코카니 챠-지 시타이데스'],
+  ['タクシー乗り場はどこですか？','택시 타는 곳은 어디예요?','타쿠시- 노리바와 도코데스카?'],['空港までいくらですか？','공항까지 얼마예요?','쿠-코-마데 이쿠라데스카?']],
+  prep:[['교통카드','ICOCA 같은 교통카드 하나로 전철·버스·편의점을 쓸 수 있어요. 역 발매기에서 사거나 충전하고, 아이폰은 「지갑」 앱에 추가할 수도 있어요.'],
+ ['공항에서 호텔까지','간사이공항에서 난바 쪽은 난카이 전철, 오사카·교토역 쪽은 JR이 편해요. 내릴 역과 갈아타는 역을 미리 적어 두세요.']],extra:[],menu:{},
+  consul:{name:'주오사카 대한민국 총영사관',addr:'大阪市中央区西心斎橋2-3-4',route:true,note:'',tels:[['근무시간','+81-6-4256-2345'],['근무시간 외 긴급','+81-90-3050-0746']]},
+  sample:[{d:1,t:'14:00',ko:'간사이공항 도착',jp:'関西国際空港',memo:'입국 후 교통카드 사기',s:1},{d:1,t:'19:00',ko:'도톤보리 저녁',jp:'道頓堀',memo:'난바역에서 걸어서 5분',s:1},
+ {d:2,t:'09:00',ko:'구로몬 시장',jp:'黒門市場',memo:'아침 먹기 · 닛폰바시역에서 걸어서 3분',s:1},{d:2,t:'12:30',ko:'오사카성',jp:'大阪城',memo:'다니마치욘초메역에서 걸어서 15분',s:1}],
+  demo:'2027년 1월 12일 (화)\n인천 12:00 출발 → 간사이공항 14:00 도착\n19:00 도톤보리 저녁\n1월 13일\n09:00 구로몬 시장 黒門市場\n오후 12시 30분 오사카성\n숙소: 호텔 예시 오사카\n주소: 大阪府大阪市中央区難波1-1-1\n전화: +81-6-1234-5678'},
+ okinawa:{ko:'오키나와',jp:'沖縄',mode:'',ex:['슈리성','首里城'],
+  // '나하'는 '나하고'(조사)와 헷갈리지 않게, '나고'는 '나고야'와 헷갈려서 '나고시'만 봐요
+  words:/오키나와|나하(?!고)|나고시|국제거리|국제 거리|고쿠사이도리|[츄추]라우미|슈리성|만자모|만좌모|아메리칸 ?빌리지|차탄|온나손|[고코]우리|세나가|이시가키|미야코지마|유이레일|沖縄|那覇|国際通り|美ら海|首里|万座毛|北谷|恩納|古宇利|瀬長|石垣島|宮古島|okinawa|naha/gi,
+  transport:[
+  ['この住所まで行ってください。','이 주소로 가 주세요.','코노 쥬-쇼마데 잇테 쿠다사이'],['このバスは国際通りに行きますか？','이 버스 국제거리에 가요?','코노 바스와 코쿠사이도-리니 이키마스카?'],
+  ['着いたら教えてください。','도착하면 알려 주세요.','츠이타라 오시에테 쿠다사이'],['両替できますか？','잔돈으로 바꿀 수 있어요?','료-가에 데키마스카?'],
+  ['モノレールの駅はどこですか？','모노레일 역은 어디예요?','모노레-루노 에키와 도코데스카?'],['OKICAを買いたいです。','오키나와 교통카드를 사고 싶어요.','오키카오 카이타이데스'],
+  ['バス乗り場はどこですか？','버스 타는 곳은 어디예요?','바스 노리바와 도코데스카?'],['タクシー乗り場はどこですか？','택시 타는 곳은 어디예요?','타쿠시- 노리바와 도코데스카?'],
+  ['空港までいくらですか？','공항까지 얼마예요?','쿠-코-마데 이쿠라데스카?'],['レンタカーを予約しています。','렌터카를 예약했어요.','렌타카-오 요야쿠 시테이마스'],
+  ['レギュラー満タンでお願いします。','일반 휘발유로 가득 넣어 주세요.','레규라- 만탄데 오네가이시마스']],
+  prep:[['교통카드와 잔돈','유이레일(모노레일)은 Suica·ICOCA 같은 전국 교통카드나 터치 결제 카드로 탈 수 있어요. 하지만 일반 노선버스는 이 교통카드가 안 되는 곳이 많아요. 현금 잔돈이나 오키나와 교통카드 OKICA(오키카)를 준비하세요.'],
+   ['공항에서 호텔까지','나하 시내는 나하공항 2층과 이어진 유이레일이 편해요. 국제거리와 가까운 겐초마에역까지 약 13분이에요. 온나손·츄라우미 수족관 쪽은 멀어서 공항버스나 렌터카로 가요.']],
+  extra:[['렌터카를 빌린다면','한국 면허증, 국제운전면허증(출발 전 한국에서 발급), 여권을 모두 챙기세요. 일본은 차가 왼쪽으로 다녀요. 운전하지 않으면 「다 했어요」를 누르고 넘어가세요.']],
+  menu:{'오키나와':[['沖縄そば','오키나와소바','오키나와 국수','메밀이 아닌 밀가루 면에 돼지고기를 얹은 국수예요.'],['ソーキそば','소-키소바','돼지갈비 국수','부드럽게 조린 돼지갈비를 얹었어요.'],['ゴーヤーチャンプルー','고-야-챰푸루-','여주 볶음','여주를 두부·달걀과 볶았어요. 쌉쌀해요.'],['ラフテー','라후테-','돼지 삼겹살 조림','간장에 푹 조려서 아주 부드러워요.'],['タコライス','타코라이스','타코 덮밥','밥 위에 양념 고기·치즈·채소를 얹었어요.'],['海ぶどう','우미부도-','바다포도','톡톡 터지는 해초예요.'],['もずくの天ぷら','모즈쿠노 텐푸라','큰실말 튀김','해초를 넣어 바삭하게 튀겼어요.'],['ジーマーミ豆腐','지-마-미도-후','땅콩 두부','땅콩으로 만들어요. 땅콩 알레르기가 있으면 드시지 마세요.'],['サーターアンダギー','사-타-안다기-','오키나와 도넛','겉은 바삭하고 속은 묵직한 달콤한 간식이에요.'],['泡盛','아와모리','오키나와 소주','쌀로 만든 술이에요. 도수가 높아요.']]},
+  consul:{name:'주후쿠오카 대한민국 총영사관',addr:'福岡市中央区地行浜1-1-3',route:false,note:'오키나와는 후쿠오카에 있는 총영사관이 담당해요. 멀리 있으니 먼저 전화하세요.',tels:[['근무시간','+81-92-771-0461'],['근무시간 외 사건·사고','+81-80-8588-2806'],['근무시간 외 여권 분실','+81-80-2956-6736']]},
+  sample:[{d:1,t:'14:00',ko:'나하공항 도착',jp:'那覇空港',memo:'입국 후 2층에서 유이레일 타기',s:1},{d:1,t:'19:00',ko:'국제거리 저녁',jp:'国際通り',memo:'겐초마에역에서 걸어서 3분',s:1},
+   {d:2,t:'09:30',ko:'슈리성',jp:'首里城公園',memo:'슈리역에서 걸어서 15분쯤',s:1},{d:2,t:'12:30',ko:'마키시 공설시장',jp:'第一牧志公設市場',memo:'점심 먹기 · 마키시역에서 걸어서 10분쯤',s:1}],
+  demo:'2027년 1월 5일 (화)\n인천 11:00 출발 → 나하공항 13:30 도착\n19:00 국제거리 저녁\n1월 6일\n09:30 슈리성 首里城公園\n오후 2시 츄라우미 수족관\n숙소: 호텔 예시 나하\n주소: 沖縄県那覇市久茂地1-1-1\n전화: +81-98-123-4567'}
+};
+const SOON=/도쿄|후쿠오카|교토|삿포로|나고야|고베|東京|福岡|京都|札幌|名古屋|神戸/; // 아직 준비되지 않은 도시
 
 // ===== 저장 (이 휴대폰 안에만 저장돼요) =====
 const KEY='travel-brochure-v1';
-let st={start:'',end:'',hotel:{name:'',addr:'',tel:''},items:SAMPLE.slice(),prep:[],day:0};
+let st={city:'osaka',start:'',end:'',hotel:{name:'',addr:'',tel:''},items:CITY.osaka.sample.slice(),prep:[],day:0};
 try{const raw=localStorage.getItem(KEY);if(raw)st={...st,...JSON.parse(raw)};}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+// ===== 도시 고르기·자동으로 알아보기 =====
+if(!CITY[st.city])st.city='osaka';
+const city=()=>CITY[st.city];
+// 글 속 낱말을 세어 가장 많이 나온 도시를 돌려줘요. 없거나 똑같으면 '' (바꾸지 않음)
+function findCity(text){const r=Object.entries(CITY).map(([k,c])=>[k,(String(text).match(c.words)||[]).length]).sort((a,b)=>b[1]-a[1]);
+ return r[0][1]>0&&r[0][1]>(r[1]?.[1]||0)?r[0][0]:'';}
+// 도시를 바꾸면 예시 일정·메뉴판·준비 체크(도시마다 다른 것)도 함께 바꿔요. 직접 쓴 일정은 그대로 둬요.
+function setCity(k){if(!CITY[k]||k===st.city)return;st.city=k;
+ if(st.items.some(i=>i.s))st.items=[...st.items.filter(i=>!i.s),...city().sample];
+ st.prep=st.prep.filter(i=>i!==3&&i!==4&&i<6);menuCat=Object.keys(menus())[0];save();}
+let cityNote=''; // 자동으로 바꿨을 때 '바꾸기 전 도시'를 기억해서 되돌리기 버튼을 보여 줌
+function adaptCity(text){const k=findCity(text);if(!k||k===st.city||st.lock)return; // lock = 사용자가 되돌린 적 있으면 다시 바꾸지 않음
+ cityNote=st.city;setCity(k);}
+const menus=()=>({...city().menu,...MENU});
+const phrases=cat=>cat==='교통'?{...PH[cat],list:city().transport}:PH[cat];
+const prepList=()=>[...PREP.slice(0,3),...city().prep,...PREP.slice(5),...city().extra];
 
 // ===== 도우미 =====
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const mapUrl=q=>'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent(q);
+const mapUrl=q=>'https://www.google.com/maps/dir/?api=1'+(city().mode?'&travelmode='+city().mode:'')+'&destination='+encodeURIComponent(q);
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}; // 날짜 문자열을 현지 날짜로
 const dayCount=()=>st.start&&st.end?Math.max(1,Math.round((pd(st.end)-pd(st.start))/864e5)+1):5;
 const WK='일월화수목금토';
@@ -386,14 +436,24 @@ function vSetup(){head('여행 준비를 시작해요','세 가지만 적어 두
   <h2>① 언제 가세요?</h2>
   <div class="row2"><label class="f">가는 날<input class="in" type="date" id="sStart" value="${esc(st.start)}"></label><label class="f">오는 날<input class="in" type="date" id="sEnd" value="${esc(st.end)}"></label></div>
   <h2>② 어디로 가세요?</h2>
-  <div class="chips"><button type="button" class="chip on" aria-pressed="true">오사카</button><button type="button" class="chip" disabled>도쿄 · 준비 중</button><button type="button" class="chip" disabled>후쿠오카 · 준비 중</button></div>
+  <div class="chips">${Object.entries(CITY).map(([k,c])=>`<button type="button" class="chip" data-city="${k}">${c.ko}</button>`).join('')}<button type="button" class="chip" disabled>도쿄 · 준비 중</button><button type="button" class="chip" disabled>후쿠오카 · 준비 중</button></div>
+  <label class="f">가고 싶은 곳을 적어도 돼요 <small>적으면 도시를 알아서 골라 드려요</small><input class="in" id="sPlace" placeholder="예) 국제거리, 도톤보리"></label>
+  <div class="tip hide" id="cityMsg" role="status"></div>
   <h2>③ 어디서 주무세요?</h2>
   <p class="muted" style="margin:0">급할 때 택시 기사님께 보여 드릴 주소예요.</p>
   <label class="f">호텔 이름<input class="in" id="sName" value="${esc(h.name)}" placeholder="예약 확인서에 적힌 이름"></label>
   <label class="f">호텔 주소 <small>일본어 주소를 그대로 붙여 넣으면 가장 좋아요</small><input class="in" id="sAddr" value="${esc(h.addr)}" placeholder="예약 확인서의 주소를 그대로"></label>
   <label class="f">호텔 전화번호<input class="in" id="sTel" type="tel" value="${esc(h.tel)}" placeholder="예) +81-6-0000-0000"></label>
     <p class="muted" style="margin:0;font-size:15px">적은 내용은 이 휴대폰에만 저장돼요. 다른 사람에게 보내지지 않아요.</p></form>`;
+ // 도시 버튼: 누르거나, 가고 싶은 곳·호텔 칸에 적은 낱말로 알아서 골라요
+ let pick=st.city;const msg=t=>{$('cityMsg').textContent=t;$('cityMsg').classList.toggle('hide',!t);};
+ const paint=()=>V.querySelectorAll('[data-city]').forEach(b=>{const on=b.dataset.city===pick;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});paint();
+ V.querySelectorAll('[data-city]').forEach(b=>b.addEventListener('click',()=>{pick=b.dataset.city;msg('');paint();}));
+ ['sPlace','sName','sAddr'].forEach(id=>$(id).addEventListener('input',e=>{const v=e.target.value,k=findCity(v);
+  if(k&&k!==pick){pick=k;paint();msg(CITY[k].ko+' 여행이시네요. '+CITY[k].ko+'에 맞게 준비해 드릴게요.');}
+  else if(!k&&id==='sPlace')msg(SOON.test(v)?'그 도시는 아직 준비 중이에요. 보여주기 카드와 공통 메뉴판은 쓸 수 있지만, 교통·영사관 안내는 맞지 않아요.':'');}));
  $('setupForm').addEventListener('submit',e=>{e.preventDefault();
+  setCity(pick);cityNote='';st.lock=0;
   st.start=$('sStart').value;st.end=$('sEnd').value;if(st.start&&st.end&&st.end<st.start)[st.start,st.end]=[st.end,st.start];
   st.hotel={name:$('sName').value.trim(),addr:$('sAddr').value.trim(),tel:$('sTel').value.trim()};st.day=0;st.setup=1;save();location.hash='today';});}
 
@@ -404,27 +464,28 @@ function vToday(){const n=dayCount();let d=st.day||todayIndex();if(d>n)d=1;
  const hasSample=st.items.some(i=>i.s);
  V.innerHTML=`
   <div class="days" role="group" aria-label="날짜 고르기">${Array.from({length:n},(_,i)=>`<button class="chip ${i+1===d?'on':''}" data-day="${i+1}" aria-pressed="${i+1===d}">${i+1}일째</button>`).join('')}</div>
+  ${cityNote?`<div class="tip" role="status">${city().ko} 여행이시네요. 교통·메뉴판·긴급 안내를 <b>${city().ko}</b>에 맞게 바꿨어요. <button class="btn small" id="undoCity" style="margin-top:10px">${CITY[cityNote].ko}로 되돌리기</button></div>`:''}
   ${hasSample?`<div class="tip">지금 보이는 건 <b>예시 일정</b>이에요. <button class="btn small" id="clearSample" style="margin-top:10px">예시 지우고 내 일정 쓰기</button></div>`:''}
   ${items.length?items.map(it=>`<div class="card sch"><div class="t">${esc(it.t)}</div><div><b>${esc(it.ko)}</b>${it.jp?`<div class="j jp" lang="ja">${esc(it.jp)}</div>`:''}${it.memo?`<div>${esc(it.memo)}</div>`:''}
-    <div class="acts"><a class="btn" href="${esc(mapUrl(it.jp||it.ko+' 大阪'))}" target="_blank" rel="noopener">지도에서 길 찾기</a>${it.jp?`<button class="del" data-show="${st.items.indexOf(it)}">크게</button>`:''}<button class="del" data-del="${st.items.indexOf(it)}">지우기</button></div></div></div>`).join(''):`<div class="card muted">이날은 아직 일정이 없어요. 아래에서 추가해 보세요.</div>`}
+    <div class="acts"><a class="btn" href="${esc(mapUrl(it.jp||it.ko+' '+city().jp))}" target="_blank" rel="noopener">지도에서 길 찾기</a>${it.jp?`<button class="del" data-show="${st.items.indexOf(it)}">크게</button>`:''}<button class="del" data-del="${st.items.indexOf(it)}">지우기</button></div></div></div>`).join(''):`<div class="card muted">이날은 아직 일정이 없어요. 아래에서 추가해 보세요.</div>`}
   <button class="btn main" id="goImport">복사한 글로 일정 넣기</button>
   <details class="card"><summary style="font-size:20px;font-weight:700;cursor:pointer;min-height:44px">＋ 일정 직접 추가하기</summary>
    <form id="addForm" style="display:grid;gap:14px;margin-top:12px">
     <label class="f">시간<input class="in" type="time" id="aTime" value="10:00" required></label>
-    <label class="f">장소 이름<input class="in" id="aKo" placeholder="예) 오사카성" required></label>
-    <label class="f">일본어 이름이나 주소 <small>있으면 길 찾기가 더 정확해요</small><input class="in" id="aJp" placeholder="예) 大阪城"></label>
+    <label class="f">장소 이름<input class="in" id="aKo" placeholder="예) ${city().ex[0]}" required></label>
+    <label class="f">일본어 이름이나 주소 <small>있으면 길 찾기가 더 정확해요</small><input class="in" id="aJp" placeholder="예) ${city().ex[1]}"></label>
     <label class="f">메모<input class="in" id="aMemo" placeholder="예) 점심 먹기"></label>
     <button class="btn main" type="submit">${d}일째에 추가하기</button></form></details>
-  <a class="btn" href="#setup">여행 날짜·호텔 정보 바꾸기</a>`;
+  <a class="btn" href="#setup">여행 날짜·도시·호텔 바꾸기</a>`;
  V.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{st.day=+b.dataset.day;save();vToday();}));
  V.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{st.items.splice(+b.dataset.del,1);save();vToday();}));
  V.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{const it=st.items[+b.dataset.show];openBig([[it.jp,it.ko+'에 가고 싶어요.','']],0,'장소 보여주기');}));
+ $('undoCity')?.addEventListener('click',()=>{setCity(cityNote);cityNote='';st.lock=1;save();vToday();});
  $('goImport').addEventListener('click',()=>vImport());
  $('clearSample')?.addEventListener('click',()=>{st.items=st.items.filter(i=>!i.s);save();vToday();});
- $('addForm').addEventListener('submit',e=>{e.preventDefault();st.items.push({d,t:$('aTime').value,ko:$('aKo').value.trim(),jp:$('aJp').value.trim(),memo:$('aMemo').value.trim()});save();vToday();});}
+ $('addForm').addEventListener('submit',e=>{e.preventDefault();st.items.push({d,t:$('aTime').value,ko:$('aKo').value.trim(),jp:$('aJp').value.trim(),memo:$('aMemo').value.trim()});save();adaptCity($('aKo').value+' '+$('aJp').value);vToday();scrollTo(0,0);});}
 
 // ===== 2-1. 복사한 글로 일정 넣기 (캡처 → 휴대폰 글자 인식으로 복사 → 붙여넣기) =====
-const DEMO='2027년 1월 12일 (화)\n인천 12:00 출발 → 간사이공항 14:00 도착\n19:00 도톤보리 저녁\n1월 13일\n09:00 구로몬 시장 黒門市場\n오후 12시 30분 오사카성\n숙소: 호텔 예시 오사카\n주소: 大阪府大阪市中央区難波1-1-1\n전화: +81-6-1234-5678';
 function vImport(text=''){head('복사한 글로 일정 넣기','캡처 속 글자를 복사해서 아래 칸에 붙여 넣어 주세요.');
  V.innerHTML=`<button class="btn" id="back">◀ 오늘 일정으로</button>
   <div class="card how"><b>아이폰</b><span>사진 앱에서 캡처를 열고 → 글자를 길게 누르기 → 「전체 선택」 → 「복사」</span>
@@ -434,7 +495,7 @@ function vImport(text=''){head('복사한 글로 일정 넣기','캡처 속 글�
   <button class="btn main" id="readBtn">글 읽기</button>
   <button class="btn" id="demoBtn">예시 글로 해 보기</button>`;
  $('back').addEventListener('click',()=>vToday());
- $('demoBtn').addEventListener('click',()=>{$('pasteText').value=DEMO;});
+ $('demoBtn').addEventListener('click',()=>{$('pasteText').value=city().demo;});
  $('readBtn').addEventListener('click',()=>{const t=$('pasteText').value.trim();if(t)vConfirm(t,parseText(t));else $('pasteText').focus();});scrollTo(0,0);}
 
 // 글에서 날짜·시간·장소·호텔 찾기 (모양이 정해진 것만 찾아요)
@@ -476,7 +537,7 @@ function vConfirm(text,r){const {items,hotel,dates}=r;
  const dayOf=it=>it.date&&startD?Math.min(n,Math.max(1,Math.round((it.date-pd(startD))/864e5)+1)):(st.day||todayIndex());
  const hasHotel=hotel.name||hotel.addr||hotel.tel;
  head('이렇게 읽었어요','틀린 곳은 고치고, 넣지 않을 건 체크를 빼 주세요.');
- if(!items.length&&!hasHotel){V.innerHTML=`<div class="card"><b>날짜·시간을 찾지 못했어요.</b><p class="muted">「14:00 오사카성」처럼 시간과 장소가 한 줄에 있으면 잘 읽어요.</p></div><button class="btn main" id="again">다시 붙여 넣기</button>`;$('again').addEventListener('click',()=>vImport(text));return;}
+ if(!items.length&&!hasHotel){V.innerHTML=`<div class="card"><b>날짜·시간을 찾지 못했어요.</b><p class="muted">「14:00 ${city().ex[0]}」처럼 시간과 장소가 한 줄에 있으면 잘 읽어요.</p></div><button class="btn main" id="again">다시 붙여 넣기</button>`;$('again').addEventListener('click',()=>vImport(text));return;}
  V.innerHTML=`${newStart?`<div class="tip">여행 날짜를 <b>${esc(newStart.replace(/-/g,'.'))}${newEnd&&newEnd!==newStart?' ~ '+esc(newEnd.replace(/-/g,'.')):''}</b>로 맞출게요.</div>`:''}
   ${items.map((it,i)=>`<div class="card imp" data-k="${i}"><label class="ck"><input type="checkbox" checked data-on> 일정에 넣기</label>
    <div class="g"><label class="f">날짜<select class="in" data-d>${Array.from({length:n},(_,j)=>`<option value="${j+1}" ${j+1===dayOf(it)?'selected':''}>${j+1}일째</option>`).join('')}</select></label><label class="f">시간<input class="in" type="time" data-t value="${esc(it.t)}"></label></div>
@@ -491,51 +552,54 @@ function vConfirm(text,r){const {items,hotel,dates}=r;
   V.querySelectorAll('[data-k]').forEach(c=>{if(!c.querySelector('[data-on]').checked)return;const ko=c.querySelector('[data-ko]').value.trim();if(!ko)return;
    st.items.push({d:+c.querySelector('[data-d]').value,t:c.querySelector('[data-t]').value||'00:00',ko,jp:c.querySelector('[data-jp]')?.value.trim()||'',memo:''});});
   if(hasHotel&&$('hOn').checked)st.hotel={name:$('hName').value.trim(),addr:$('hAddr').value.trim(),tel:$('hTel').value.trim()};
-  st.items=st.items.filter(i=>!i.s);st.setup=1;st.day=0;save();vToday();scrollTo(0,0);});
+  st.items=st.items.filter(i=>!i.s);st.setup=1;st.day=0;save();
+  // 저장한 장소와 호텔을 보고 도시를 알아봄
+  adaptCity([...V.querySelectorAll('[data-k]')].filter(c=>c.querySelector('[data-on]').checked).map(c=>c.querySelector('[data-ko]').value+' '+(c.querySelector('[data-jp]')?.value||'')).join(' ')+(hasHotel&&$('hOn').checked?' '+st.hotel.name+' '+st.hotel.addr:''));
+  vToday();scrollTo(0,0);});
  scrollTo(0,0);}
 
 // ===== 3. 보여주기 카드 =====
 function vCards(){head('보여주기 카드','상황을 누르면 큰 글씨로 보여 줘요.');
- V.innerHTML=`<div class="tiles">${Object.entries(PH).map(([k,v])=>`<button class="tile" data-cat="${k}"><b>${k}</b><span class="j jp" lang="ja">${v.jp}</span><em>${v.list.length}개 문장</em></button>`).join('')}</div>
+ V.innerHTML=`<div class="tiles">${Object.keys(PH).map(k=>[k,phrases(k)]).map(([k,v])=>`<button class="tile" data-cat="${k}"><b>${k}</b><span class="j jp" lang="ja">${v.jp}</span><em>${v.list.length}개 문장</em></button>`).join('')}</div>
   <div class="tip">말하지 않아도 괜찮아요. 휴대폰 화면을 점원에게 그대로 보여 주세요.</div>`;
  V.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>vPhrases(b.dataset.cat)));}
-function vPhrases(cat){const c=PH[cat];head(cat,'문장을 누르면 크게 보여 줘요.');
+function vPhrases(cat){const c=phrases(cat);head(cat,'문장을 누르면 크게 보여 줘요.');
  V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
  $('back').addEventListener('click',vCards);
  V.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>openBig(c.list,+b.dataset.i,cat)));scrollTo(0,0);}
 
 // ===== 4. 긴급 =====
-function vSos(){head('긴급 도움','이 화면을 기사님·경찰에게 보여 주세요.');const h=st.hotel,has=h.name||h.addr;
+function vSos(){head('긴급 도움','이 화면을 기사님·경찰에게 보여 주세요.');const h=st.hotel,has=h.name||h.addr,c=city().consul;
  V.innerHTML=`
   <div class="card em"><div class="lead">① 이 호텔로 가 주세요</div><div class="bigtxt jp" lang="ja">このホテルまで<br>お願いします。</div>
    ${has?`<div style="font-size:22px;font-weight:700">${esc(h.name)}</div><div class="jp" lang="ja" style="font-size:20px">${esc(h.addr)}</div>${h.tel?`<div class="num">전화 ${esc(h.tel)}</div>`:''}
    <div style="display:grid;gap:10px;margin-top:12px">${h.tel?`<a class="btn main" href="tel:${esc(h.tel.replace(/[^+\d]/g,''))}">호텔에 전화하기</a>`:''}<a class="btn" href="${esc(mapUrl(h.addr||h.name))}" target="_blank" rel="noopener">호텔까지 길 찾기</a></div>`
    :`<p class="muted">아직 호텔 정보가 없어요.</p><a class="btn main" href="#setup">호텔 정보 적기</a>`}</div>
-  <div class="card" style="display:grid;gap:8px"><div style="color:var(--navy);font-size:20px;font-weight:700">② 주오사카 대한민국 총영사관</div>
-   <div class="jp" lang="ja">大阪市中央区西心斎橋2-3-4</div>
-   <div class="num">근무시간 <a href="tel:+81642562345">+81-6-4256-2345</a></div><div class="num">근무시간 외 긴급 <a href="tel:+819030500746">+81-90-3050-0746</a></div>
-   <div class="num">영사콜센터 24시간 <a href="tel:+82232100404">+82-2-3210-0404</a></div>
-   <a class="btn" href="${esc(mapUrl('大阪市中央区西心斎橋2-3-4'))}" target="_blank" rel="noopener">영사관까지 길 찾기</a></div>
+  <div class="card" style="display:grid;gap:8px"><div style="color:var(--navy);font-size:20px;font-weight:700">② ${c.name}</div>
+   ${c.note?`<div>${c.note}</div>`:''}<div class="jp" lang="ja">${c.addr}</div>
+   ${[...c.tels,['영사콜센터 24시간','+82-2-3210-0404']].map(([t,n])=>`<div class="num">${t} <a href="tel:${n.replace(/-/g,'')}">${n}</a></div>`).join('')}
+   ${c.route?`<a class="btn" href="${esc(mapUrl(c.addr))}" target="_blank" rel="noopener">영사관까지 길 찾기</a>`:''}</div>
   <div class="row2"><a class="tel" style="background:#1F3A5F" href="tel:110"><span><strong>110</strong><br>경찰</span></a><a class="tel" style="background:var(--red)" href="tel:119"><span><strong>119</strong><br>구급차 · 불</span></a></div>
   <p class="muted" style="margin:0;font-size:15px">전화 버튼이 안 눌리면 번호를 보고 직접 걸어 주세요.</p>
   <button class="btn" id="helpCard">「도와주세요」 크게 보여주기</button>`;
  $('helpCard').addEventListener('click',()=>openBig(PH['도움 요청'].list,0,'도움 요청'));}
 
 // ===== 5. 출발 전 준비 =====
-function vPrep(){const done=PREP.filter((_,i)=>st.prep.includes(i)).length;head('출발 전 준비','위에서부터 하나씩 해 보세요. 누르면 완료로 바뀌어요.');
+function vPrep(){const PREP=prepList(); // 공통 준비 + 도시별 준비
+ const done=PREP.filter((_,i)=>st.prep.includes(i)).length;head('출발 전 준비','위에서부터 하나씩 해 보세요. 누르면 완료로 바뀌어요.');
  V.innerHTML=`<div style="display:grid;gap:8px"><b style="color:var(--brand)">${PREP.length}개 중 ${done}개 끝났어요</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${PREP.length}" aria-valuenow="${done}"><i style="width:${done/PREP.length*100}%"></i></div></div>
   ${PREP.map(([t,d],i)=>{const ok=st.prep.includes(i);return `<div class="step ${ok?'done':''}"><div class="n">${i+1}</div><div><b>${t}</b><p>${d}</p><button class="btn small ${ok?'':'main'}" data-p="${i}" aria-pressed="${ok}">${ok?'완료했어요 ✓ (되돌리기)':'다 했어요'}</button></div></div>`;}).join('')}
   <p class="foot">ⓒ 2026 신동윤(동동) · 여행브로셔</p>`;
  V.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;st.prep=st.prep.includes(i)?st.prep.filter(x=>x!==i):[...st.prep,i];save();vPrep();}));}
 
 // ===== 6. 메뉴판 =====
-let menuCat='초밥';
+let menuCat=Object.keys(menus())[0];
 // 부위 그림이 있는 메뉴 (template 안의 그림을 화면 폭에 맞춰 줄여서 보여 줌)
 const FIG={'꼬치':{t:'닭 부위 그림',h:520},'야키니쿠':{t:'소 부위 그림',h:500}};
 function fitFig(){V.querySelectorAll('.figbox').forEach(b=>{b.firstElementChild.style.transform='scale('+(b.clientWidth/682)+')';});}
 addEventListener('resize',fitFig);
-function vMenu(){head('메뉴판','먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=MENU[menuCat],fig=FIG[menuCat];
- V.innerHTML=`<div class="chips">${Object.keys(MENU).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
+function vMenu(){head('메뉴판','먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat];
+ V.innerHTML=`<div class="chips">${Object.keys(menus()).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
   ${fig?`<div class="card fig"><b class="ft">${fig.t}</b><p class="muted">그림을 누르면 크게 볼 수 있어요. 아래 번호를 누르면 그 메뉴로 가요.</p>
    <button class="figbox" id="figBtn" style="aspect-ratio:682/${fig.h}" aria-label="${fig.t} 크게 보기"><div class="figin" style="height:${fig.h}px"></div><span class="zh">🔍 눌러서 크게 보기</span></button>
    <div class="legend">${list.map(([j,r,k,d,n])=>`<button data-go="${n}"><i>${n}</i><span class="jp" lang="ja">${j}</span><span>${k}</span></button>`).join('')}</div></div>`:''}
