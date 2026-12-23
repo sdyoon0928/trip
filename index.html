@@ -112,6 +112,7 @@ select.in{appearance:auto}
 /* 상황 타일 */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tile{display:grid;align-content:start;gap:2px;min-height:136px;padding:18px;text-align:left;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.tile:last-child:nth-child(odd){grid-column:1/-1} /* 개수가 홀수면 마지막 칸을 넓게 */
 .tile b{font-size:26px;font-weight:900}
 .tile .j{color:var(--soft);font-size:17px}
 .tile em{font-style:normal;color:var(--brand);font-size:16px;font-weight:500;margin-top:auto;padding-top:12px}
@@ -127,6 +128,7 @@ select.in{appearance:auto}
 .step.done .n{background:var(--brand);border-color:var(--brand);color:#fff}
 .step b{font-size:21px}
 .step p{margin:4px 0 10px;color:var(--soft);font-size:17px}
+.step p b{font-size:inherit;color:var(--ink,#2B2420)} /* 설명 속 굵은 글씨는 설명과 같은 크기 */
 /* 메뉴 */
 .mi .jp{font-size:30px;font-weight:700;line-height:1.3}
 .mi .k{color:var(--brand);font-size:21px;font-weight:700}
@@ -311,6 +313,14 @@ const PH={
  '숫자':{jp:'数字',list:[
   ['1　いち','하나 (1)','이치'],['2　に','둘 (2)','니'],['3　さん','셋 (3)','산'],['4　よん','넷 (4)','욘'],['5　ご','다섯 (5)','고'],
   ['10　じゅう','열 (10)','쥬-'],['100　ひゃく','백 (100)','햐쿠'],['1,000　せん','천 (1,000)','센'],['10,000　いちまん','만 (10,000)','이치만'],['1,000円　せんえん','천 엔','센엔']]},
+ // 약국·병원에서 보여 주는 문장 (급한 것부터)
+ '아플 때':{jp:'具合が悪い',list:[
+  ['救急車を呼んでください。','구급차를 불러 주세요.','큐-큐-샤오 욘데 쿠다사이'],['胸が苦しいです。','가슴이 답답하고 아파요.','무네가 쿠루시-데스'],
+  ['熱があります。','열이 나요.','네츠가 아리마스'],['お腹が痛いです。','배가 아파요.','오나카가 이타이데스'],
+  ['頭が痛いです。','머리가 아파요.','아타마가 이타이데스'],['のどが痛いです。','목이 아파요.','노도가 이타이데스'],
+  ['吐き気がします。','토할 것 같아요.','하키케가 시마스'],['下痢をしています。','설사를 해요.','게리오 시테이마스'],
+  ['転んでけがをしました。','넘어져서 다쳤어요.','코론데 케가오 시마시타'],['薬局はどこですか？','약국은 어디예요?','얏쿄쿠와 도코데스카?'],
+  ['この症状に合う薬はありますか？','이 증상에 맞는 약 있어요?','코노 쇼-죠-니 아우 쿠스리와 아리마스카?'],['この薬を飲んでいます。','이 약을 먹고 있어요. (약을 함께 보여 주세요)','코노 쿠스리오 논데이마스']]},
  '도움 요청':{jp:'助けて',list:[
   ['助けてください！','도와주세요!','타스케테 쿠다사이'],['道に迷いました。','길을 잃었어요.','미치니 마요이마시타'],
   ['韓国語が話せる人はいますか？','한국어 하는 분 있어요?','칸코쿠고가 하나세루 히토와 이마스카?'],['具合が悪いです。','몸이 안 좋아요.','구아이가 와루이데스'],
@@ -332,7 +342,9 @@ const PREP=[
  ['돈 준비하기','현금은 조금만 엔화로 바꾸고 카드와 함께 가져가요. 작은 가게나 자판기는 현금만 받는 곳도 있어요.'],
  ['해외에서 쓰는 카드','해외 결제 수수료가 적은 카드(트래블카드 등)를 출발 전에 만들고, 앱에서 엔화를 충전해 둬요.'],
  null,null, // 4번 교통카드, 5번 공항에서 호텔까지 → 도시마다 달라서 아래 CITY의 prep에 있어요
- ['인터넷 (eSIM·와이파이)','eSIM이나 포켓 와이파이를 미리 준비하면 도착하자마자 지도와 이 앱을 쓸 수 있어요.']];
+ ['인터넷 (eSIM·와이파이)','eSIM이나 포켓 와이파이를 미리 준비하면 도착하자마자 지도와 이 앱을 쓸 수 있어요.'],
+ // 2026년 11월 1일부터 바뀐 면세 방식 (나중에 돌려받기)
+ ['쇼핑 세금 돌려받기 (면세)','2026년 11월부터 세금까지 먼저 내고 나중에 돌려받아요. 한 가게에서 하루에 세금 빼고 5,000엔 이상 사야 해요.<br><b>① 살 때</b> 면세 가게에서 여권을 보여 주고, 돌려받을 방법을 등록해요.<br><b>② 집에 오는 날</b> 공항에서 <b>짐을 맡기기 전에</b> 면세 단말기에 여권을 대고 세관 확인을 받아요.<br>산 물건은 뜯거나 쓰지 말고, 바로 꺼낼 수 있게 두세요.']];
 // ===== 데이터: 도시별 내용 (새 도시는 아래 한 묶음을 복사해서 추가하면 돼요) =====
 //  ko·jp    : 도시 이름 / 길 찾기 검색어에 붙이는 일본어 이름
 //  words    : 이 낱말이 일정·호텔에 들어 있으면 이 도시로 알아봐요
@@ -377,8 +389,11 @@ const SOON=/도쿄|후쿠오카|교토|삿포로|나고야|고베|東京|福岡|
 
 // ===== 저장 (이 휴대폰 안에만 저장돼요) =====
 const KEY='travel-brochure-v1';
-let st={city:'osaka',start:'',end:'',hotel:{name:'',addr:'',tel:''},items:CITY.osaka.sample.slice(),prep:[],day:0};
-try{const raw=localStorage.getItem(KEY);if(raw)st={...st,...JSON.parse(raw)};}catch(e){}
+let st={city:'osaka',start:'',end:'',hotel:{name:'',addr:'',tel:''},items:CITY.osaka.sample.slice(),prep:[],day:0,v:2}; // v = 저장 형식 번호
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);
+ // 준비 7번(면세)이 새로 생겨서, 예전에 저장한 7번(렌터카) 체크를 8번으로 옮겨 줌 (한 번만)
+ if(!o.v)o.prep=(o.prep||[]).map(i=>i===6?7:i);
+ st={...st,...o,v:2};}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 
 // ===== 도시 고르기·자동으로 알아보기 =====
@@ -390,7 +405,7 @@ function findCity(text){const r=Object.entries(CITY).map(([k,c])=>[k,(String(tex
 // 도시를 바꾸면 예시 일정·메뉴판·준비 체크(도시마다 다른 것)도 함께 바꿔요. 직접 쓴 일정은 그대로 둬요.
 function setCity(k){if(!CITY[k]||k===st.city)return;st.city=k;
  if(st.items.some(i=>i.s))st.items=[...st.items.filter(i=>!i.s),...city().sample];
- st.prep=st.prep.filter(i=>i!==3&&i!==4&&i<6);menuCat=Object.keys(menus())[0];save();}
+ st.prep=st.prep.filter(i=>i!==3&&i!==4&&i<PREP.length);menuCat=Object.keys(menus())[0];save();}
 let cityNote=''; // 자동으로 바꿨을 때 '바꾸기 전 도시'를 기억해서 되돌리기 버튼을 보여 줌
 function adaptCity(text){const k=findCity(text);if(!k||k===st.city||st.lock)return; // lock = 사용자가 되돌린 적 있으면 다시 바꾸지 않음
  cityNote=st.city;setCity(k);}
@@ -569,19 +584,26 @@ function vPhrases(cat){const c=phrases(cat);head(cat,'문장을 누르면 크게
  V.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>openBig(c.list,+b.dataset.i,cat)));scrollTo(0,0);}
 
 // ===== 4. 긴급 =====
+const HOTLINE='+81-50-3816-2787'; // 일본 정부 관광청(JNTO) 여행자 상담 전화 · 한국어 · 24시간
 function vSos(){head('긴급 도움','이 화면을 기사님·경찰에게 보여 주세요.');const h=st.hotel,has=h.name||h.addr,c=city().consul;
  V.innerHTML=`
   <div class="card em"><div class="lead">① 이 호텔로 가 주세요</div><div class="bigtxt jp" lang="ja">このホテルまで<br>お願いします。</div>
    ${has?`<div style="font-size:22px;font-weight:700">${esc(h.name)}</div><div class="jp" lang="ja" style="font-size:20px">${esc(h.addr)}</div>${h.tel?`<div class="num">전화 ${esc(h.tel)}</div>`:''}
    <div style="display:grid;gap:10px;margin-top:12px">${h.tel?`<a class="btn main" href="tel:${esc(h.tel.replace(/[^+\d]/g,''))}">호텔에 전화하기</a>`:''}<a class="btn" href="${esc(mapUrl(h.addr||h.name))}" target="_blank" rel="noopener">호텔까지 길 찾기</a></div>`
    :`<p class="muted">아직 호텔 정보가 없어요.</p><a class="btn main" href="#setup">호텔 정보 적기</a>`}</div>
-  <div class="card" style="display:grid;gap:8px"><div style="color:var(--navy);font-size:20px;font-weight:700">② ${c.name}</div>
+  <div class="card" style="display:grid;gap:8px"><div style="color:var(--navy);font-size:20px;font-weight:700">② 한국어로 도움받기 (24시간)</div>
+   <div>아프거나 사고·지진·태풍을 만났을 때 한국어로 물어볼 수 있어요. 목숨이 위험하면 먼저 119에 거세요.</div>
+   <div class="num">일본 정부 관광청 상담 전화 <a href="tel:${HOTLINE.replace(/-/g,'')}">${HOTLINE}</a></div>
+   <a class="btn main" href="tel:${HOTLINE.replace(/-/g,'')}">한국어 상담 전화 걸기</a>
+   <button class="btn" id="sickCard">「아플 때」 문장 보여주기</button></div>
+  <div class="card" style="display:grid;gap:8px"><div style="color:var(--navy);font-size:20px;font-weight:700">③ ${c.name}</div>
    ${c.note?`<div>${c.note}</div>`:''}<div class="jp" lang="ja">${c.addr}</div>
    ${[...c.tels,['영사콜센터 24시간','+82-2-3210-0404']].map(([t,n])=>`<div class="num">${t} <a href="tel:${n.replace(/-/g,'')}">${n}</a></div>`).join('')}
    ${c.route?`<a class="btn" href="${esc(mapUrl(c.addr))}" target="_blank" rel="noopener">영사관까지 길 찾기</a>`:''}</div>
   <div class="row2"><a class="tel" style="background:#1F3A5F" href="tel:110"><span><strong>110</strong><br>경찰</span></a><a class="tel" style="background:var(--red)" href="tel:119"><span><strong>119</strong><br>구급차 · 불</span></a></div>
   <p class="muted" style="margin:0;font-size:15px">전화 버튼이 안 눌리면 번호를 보고 직접 걸어 주세요.</p>
   <button class="btn" id="helpCard">「도와주세요」 크게 보여주기</button>`;
+ $('sickCard').addEventListener('click',()=>openBig(PH['아플 때'].list,0,'아플 때'));
  $('helpCard').addEventListener('click',()=>openBig(PH['도움 요청'].list,0,'도움 요청'));}
 
 // ===== 5. 출발 전 준비 =====
