@@ -1,10 +1,10 @@
 // 여행브로셔 오프라인 도우미 (서비스 워커)
-// - 인터넷이 될 때: 항상 새 파일을 먼저 받아 와요. 그래서 index.html을 고쳐서 다시 올리면 바로 반영돼요.
+// - 인터넷이 될 때: 항상 새 파일을 먼저 받아 와요. 그래서 파일을 고쳐서 다시 올리면 바로 반영돼요.
 // - 인터넷이 끊겼을 때: 마지막으로 받아 둔 파일을 보여 줘요. (일본에서 데이터가 끊겨도 열림)
 // 파일 목록을 바꾸면 아래 VERSION 숫자만 올려 주세요.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'travel-brochure-' + VERSION;
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const SHELL = ['./', './index.html', './style.css', './data.js', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 // 설치할 때 기본 파일을 미리 저장
 self.addEventListener('install', e => {
@@ -27,7 +27,8 @@ self.addEventListener('fetch', e => {
   const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (url.origin !== location.origin && !isFont) return;
   e.respondWith(
-    fetch(req)
+    // 우리 파일은 서버에 새것이 있는지 매번 확인 (예전 data.js와 새 app.js가 섞이는 것을 막음)
+    fetch(req, isFont ? undefined : { cache: 'no-cache' })
       .then(res => {
         if (res.ok || res.type === 'opaque') {
           const copy = res.clone();
