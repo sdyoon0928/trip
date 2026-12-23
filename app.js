@@ -258,7 +258,7 @@ function vPrep(){const PREP=prepList(); // 공통 준비 + 도시별 준비
  V.innerHTML=`<div style="display:grid;gap:8px"><b style="color:var(--brand)">${PREP.length}개 중 ${done}개 끝났어요</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${PREP.length}" aria-valuenow="${done}"><i style="width:${done/PREP.length*100}%"></i></div></div>
   <div class="card" style="display:grid;gap:10px"><b style="font-size:21px">✈ 공항에 도착하면</b><div>내려서 호텔까지 가는 순서예요.</div><button class="btn" id="goArrive">순서대로 보기</button></div>
   ${PREP.map(([t,d],i)=>{const ok=st.prep.includes(i);return `<div class="step ${ok?'done':''}"><div class="n">${i+1}</div><div><b>${t}</b><p>${d}</p><div class="acts2"><button class="btn small" data-g="${i}" aria-label="${t} 자세히 보기">자세히 보기</button><button class="btn small ${ok?'':'main'}" data-p="${i}" aria-pressed="${ok}">${ok?'완료했어요 ✓ (되돌리기)':'다 했어요'}</button></div></div></div>`;}).join('')}
-  <p class="foot">ⓒ 2026 신동윤(동동) · 여행브로셔</p>`;
+  <p class="foot">ⓒ 2026 신동윤(동동) · 여행브로셔<br>무단 복제·배포를 금지해요.</p>`;
  $('goArrive').addEventListener('click',openArrive);
  V.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>openPrep(+b.dataset.g)));
  V.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;st.prep=st.prep.includes(i)?st.prep.filter(x=>x!==i):[...st.prep,i];save();vPrep();}));}
