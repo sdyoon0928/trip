@@ -139,8 +139,15 @@ select.in{appearance:auto}
 #guide .body{overflow:auto;align-content:center;place-content:center stretch;gap:16px;padding:16px 18px}
 #guide .gn{font-size:19px;font-weight:700;color:var(--brand)}
 #guide .gt{font-size:clamp(23px,6.6vw,30px);font-weight:700;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#guide .gt,#guide .gsm{text-wrap:balance} /* 마지막 줄에 한 단어만 남지 않게 */
 #guide .gs{justify-self:center;background:#1F3A5F;color:#fff;border-radius:14px;padding:12px 22px;font-size:30px;font-weight:700;line-height:1.3}
 #guide .gs small{display:block;font-size:17px;font-weight:500}
+#guide .gsm{font-size:18px;color:var(--soft);word-break:keep-all}
+/* 「사이트에서 이걸 찾으세요」 그림: 점선 상자 안의 버튼 모양 (누르는 버튼이 아님) */
+#guide .gb{display:grid;gap:8px;justify-items:center;padding:12px;border:2px dashed var(--line);border-radius:16px;background:var(--bg)}
+#guide .gb small{font-size:16px;color:var(--soft)}
+#guide .gb div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:18px}
+#guide .gb b{padding:8px 14px;border:2px solid #0014C0;border-radius:6px;background:#fff;color:#111;font-size:18px;word-break:keep-all}
 .step .acts2{display:flex;flex-wrap:wrap;gap:10px}
 /* 내 알레르기: 고르는 칸, 점원에게 보여 주는 카드, 점원이 누르는 대답 버튼 */
 .algs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
