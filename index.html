@@ -6,6 +6,7 @@
    · PH     : 보여주기 카드 문장  ['일본어','한국어 뜻','읽는 법']
    · MENU   : 메뉴판             ['일본어','읽는 법','한국어','설명']
    · PREP   : 출발 전 준비        ['제목','설명']
+   · ALLERGY: 내 알레르기 음식    ['저장 이름','그림','한국어','일본어']
    · CITY   : 도시별 내용 (예시 일정·교통 문장·준비 안내·영사관·도시를 알아보는 낱말)
    · 색     : 맨 위 <style>의 --brand(주황), --navy(남색), --red(긴급) 값
   같은 폴더의 manifest.webmanifest = 홈 화면 아이콘·이름, sw.js = 인터넷 없이 열기
@@ -173,6 +174,21 @@ select.in{appearance:auto}
 .big .bk{font-size:25px;font-weight:700;color:var(--brand)}
 .big .br{font-size:19px;color:var(--soft)}
 .big .say{justify-self:center;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:17px;font-weight:700;color:var(--soft)}
+/* 내 알레르기: 고르는 칸, 점원에게 보여 주는 카드, 점원이 누르는 대답 버튼 */
+.algs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.alg{display:grid;justify-items:center;align-content:center;gap:4px;min-height:124px;padding:10px 4px;border:2px solid var(--line);border-radius:18px;background:var(--card);font-size:19px;font-weight:700;color:var(--ink);word-break:keep-all}
+.alg .pic{font-size:36px;line-height:44px;height:44px}.alg .pic svg{width:44px;height:44px;display:block}
+.alg small{font-size:15px;font-weight:500;color:var(--soft)}
+.alg.on{background:var(--cream);border:3px solid var(--red)}.alg.on small{color:var(--red);font-weight:700}
+#alg{overflow:auto;grid-template-rows:auto auto auto;align-content:start}
+#alg .body{gap:10px;padding:20px 16px}
+#alg .aj{font-size:clamp(17px,5.8vw,32px);font-weight:700;line-height:1.4}
+#alg .aj em{display:block;font-style:normal;font-size:clamp(32px,9.5vw,46px);font-weight:900;color:var(--red);line-height:1.3}
+#alg .ans{display:grid;gap:10px}
+#alg .ans button{display:grid;gap:0;min-height:68px;padding:8px 12px;border:2px solid var(--navy);border-radius:14px;background:var(--card);color:var(--navy);font-size:24px;font-weight:700}
+#alg .ans small{font-size:16px;font-weight:500;color:var(--soft)}
+#alg .res{color:#fff;background:#1F3A5F;border-color:#1F3A5F}#alg .res.no{background:var(--red);border-color:var(--red)}
+#alg .res b{font-size:34px;font-weight:900;line-height:1.3}#alg .res p{margin:0;font-size:21px;font-weight:700}
 .big .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 </style>
 <div class="zoom hide" id="zoom" role="dialog" aria-modal="true" aria-label="그림 크게 보기">
@@ -184,6 +200,12 @@ select.in{appearance:auto}
   <div class="head"><span id="bigCount"></span><button class="x" id="bigClose">닫기</button></div>
   <div class="body"><div class="bj jp" id="bigJp" lang="ja"></div><div class="bk" id="bigKo"></div><div class="br" id="bigRd"></div><button class="say" id="bigSay">🔊 소리로 듣기</button><div class="br" id="bigMsg" role="status" style="font-size:16px"></div></div>
   <div class="nav"><button class="btn" id="bigPrev">◀ 이전</button><button class="btn main" id="bigNext">다음 ▶</button></div>
+</div>
+
+<!-- 내 알레르기 카드 (점원에게 보여 주고, 점원이 대답을 누르는 화면) -->
+<div class="big hide" id="alg" role="dialog" aria-modal="true" aria-label="내 알레르기 카드">
+  <div class="head"><span>내 알레르기 카드</span><button class="x" id="algClose">닫기</button></div>
+  <div id="algBody" style="display:grid"></div>
 </div>
 
 <!-- 메뉴판 부위 그림 (오사카 브로셔 11·14쪽 그림을 그대로 사용) -->
@@ -327,6 +349,15 @@ const PH={
   ['病院に行きたいです。','병원에 가고 싶어요.','뵤-인니 이키타이데스'],['財布をなくしました。','지갑을 잃어버렸어요.','사이후오 나쿠시마시타'],
   ['警察を呼んでください。','경찰을 불러 주세요.','케-사츠오 욘데 쿠다사이']]}
 };
+// ===== 데이터: 내 알레르기 (일본에서 포장 식품에 꼭 표시해야 하는 9가지, 2026년 4월 기준) =====
+//  ['저장 이름','그림','한국어','일본어'] — 저장 이름은 바꾸지 마세요 (사용자가 고른 것이 사라져요)
+const PIC=d=>`<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`; // 딱 맞는 그림 글자가 없는 음식은 직접 그림
+const ALLERGY=[
+ ['shrimp','🦐','새우','えび'],['crab','🦀','게','かに'],['peanut','🥜','땅콩','ピーナッツ'],
+ ['egg','🥚','달걀','卵'],['milk','🥛','우유·유제품','乳・乳製品'],['wheat','🌾','밀','小麦'],
+ ['soba',PIC('<path d="M6 22h32c0 9-6 15-16 15S6 31 6 22Z" fill="#8A4B32"/><path d="M10 22c1-7 5-7 6 0M16 22c1-9 6-9 7 0M23 22c1-8 6-8 7 0M29 22c1-6 4-6 5 0" stroke="#8C7B6B" stroke-width="2.6"/><path d="M27 17 38 6M31 18 41 9" stroke="#C9573A" stroke-width="2"/>'),'메밀','そば'],
+ ['walnut',PIC('<path d="M22 5c10 0 16 8 16 17s-6 17-16 17S6 31 6 22 12 5 22 5Z" fill="#C49A6C" stroke="#7A5230" stroke-width="2"/><path d="M22 5v34M16 11c-5 3 1 6-3 9s3 6-1 10M28 11c5 3-1 6 3 9s-3 6 1 10" stroke="#7A5230" stroke-width="2"/>'),'호두','くるみ'],
+ ['cashew',PIC('<path d="M11 9c7-4 10 2 12 8 2 5 6 7 11 7 6 0 6 9 0 12-9 4-20 0-25-9C5 20 5 12 11 9Z" fill="#EBCB95" stroke="#A9793F" stroke-width="2"/><path d="M14 17c2 7 7 12 14 14" stroke="#A9793F" stroke-width="1.6"/>'),'캐슈넛','カシューナッツ']];
 // ===== 데이터: 메뉴판 (일본어 / 읽는 법 / 한국어 / 설명) =====
 const MENU={
  '초밥':[['まぐろ','마구로','참치','붉은 살 참치예요. 가장 기본이에요.'],['サーモン','사-몬','연어','부드럽고 고소해요.'],['えび','에비','새우','익힌 새우가 많아요.'],['いか','이카','오징어','쫄깃해요.'],['たまご','타마고','달걀말이','달콤한 달걀말이 초밥이에요.'],['うなぎ','우나기','장어','달짝지근한 소스를 발라 구웠어요.'],['いくら','이쿠라','연어알','톡톡 터지는 짭짤한 맛이에요.']],
@@ -389,7 +420,7 @@ const SOON=/도쿄|후쿠오카|교토|삿포로|나고야|고베|東京|福岡|
 
 // ===== 저장 (이 휴대폰 안에만 저장돼요) =====
 const KEY='travel-brochure-v1';
-let st={city:'osaka',start:'',end:'',hotel:{name:'',addr:'',tel:''},items:CITY.osaka.sample.slice(),prep:[],day:0,v:2}; // v = 저장 형식 번호
+let st={city:'osaka',start:'',end:'',hotel:{name:'',addr:'',tel:''},items:CITY.osaka.sample.slice(),prep:[],allergy:[],day:0,v:2}; // v = 저장 형식 번호
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);
  // 준비 7번(면세)이 새로 생겨서, 예전에 저장한 7번(렌터카) 체크를 8번으로 옮겨 줌 (한 번만)
  if(!o.v)o.prep=(o.prep||[]).map(i=>i===6?7:i);
@@ -579,9 +610,43 @@ function vCards(){head('보여주기 카드','상황을 누르면 큰 글씨로 
   <div class="tip">말하지 않아도 괜찮아요. 휴대폰 화면을 점원에게 그대로 보여 주세요.</div>`;
  V.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>vPhrases(b.dataset.cat)));}
 function vPhrases(cat){const c=phrases(cat);head(cat,'문장을 누르면 크게 보여 줘요.');
- V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
+ V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${cat==='식당'?algBox():''}${c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
  $('back').addEventListener('click',vCards);
+ $('algPick')?.addEventListener('click',vAllergy);$('algShow')?.addEventListener('click',openAlg);
  V.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>openBig(c.list,+b.dataset.i,cat)));scrollTo(0,0);}
+
+// ===== 3-1. 내 알레르기 (고르기 → 점원에게 보여 주기 → 점원이 대답 누르기) =====
+const myAlg=()=>ALLERGY.filter(a=>st.allergy.includes(a[0]));
+// 「식당」 문장 맨 위에 보이는 상자
+function algBox(){const a=myAlg();return `<div class="card" style="display:grid;gap:10px"><b style="font-size:21px">내 알레르기</b>
+  <div>${a.length?`<b style="color:var(--red)">${a.map(x=>x[2]).join(', ')}</b>`:'못 먹는 음식을 한 번 골라 두면, 점원에게 보여 줄 카드를 만들어 드려요.'}</div>
+  ${a.length?'<button class="btn main" id="algShow">점원에게 보여 주기</button>':''}<button class="btn" id="algPick">${a.length?'다시 고르기':'알레르기 음식 고르기'}</button></div>`;}
+function vAllergy(){head('내 알레르기','못 먹는 음식을 모두 눌러 주세요.');
+ V.innerHTML=`<button class="btn" id="back">◀ 식당 문장으로</button>
+  <div class="algs">${ALLERGY.map(([k,pic,ko])=>`<button class="alg" data-a="${k}"><span class="pic" aria-hidden="true">${pic}</span>${ko.replace('·','·<wbr>')}<small></small></button>`).join('')}</div>
+  <button class="btn main" id="algShow">점원에게 보여 줄 카드 보기</button>
+  <div class="tip">여기에 없는 음식은 이 카드로 전할 수 없어요. 심한 알레르기가 있으면 출발 전에 의사와 상의하고, 일본어로 적은 메모를 따로 준비하세요.</div>
+  <p class="muted" style="margin:0;font-size:15px">고른 내용은 이 휴대폰에만 저장돼요. 다른 사람에게 보내지지 않아요.</p>`;
+ // 고른 칸은 색 + 글자(✓ 골랐어요)로 함께 표시
+ const paint=()=>{V.querySelectorAll('[data-a]').forEach(b=>{const on=st.allergy.includes(b.dataset.a);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'✓ 골랐어요':'누르기';});$('algShow').classList.toggle('hide',!st.allergy.length);};paint();
+ V.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.a;st.allergy=st.allergy.includes(k)?st.allergy.filter(x=>x!==k):[...st.allergy,k];save();paint();}));
+ $('back').addEventListener('click',()=>vPhrases('식당'));$('algShow').addEventListener('click',openAlg);scrollTo(0,0);}
+// 점원의 대답. 「없어요」여도 '안전하다'고 말하지 않아요 (앱이 재료를 확인한 게 아니기 때문)
+const ALG_ANS={yes:['入っています','들어 있어요','no','들어 있어요','드시지 마세요.'],
+ no:['入っていません','안 들어 있어요','','안 들어 있다고 해요','점원의 대답이에요. 먹다가 몸이 이상하면 바로 멈추세요. 숨쉬기 힘들면 119에 거세요.'],
+ unknown:['わかりません','잘 몰라요','no','점원도 잘 몰라요','드시지 마세요. 다른 음식을 고르세요.']};
+function openAlg(){const a=myAlg();if(!a.length)return;
+ $('algBody').innerHTML=`<div class="body"><div class="aj jp" lang="ja">私は<em>${a.map(x=>`<span style="white-space:nowrap">${x[3]}</span>`).join('、')}</em>のアレルギーがあります。<br>少しでも食べられません。<br>この料理に入っていますか？</div>
+   <div class="br">저는 <b>${a.map(x=>x[2]).join(', ')}</b> 알레르기가 있어요. 조금도 먹을 수 없어요. 이 음식에 들어 있나요?</div></div>
+  <div class="ans"><div style="text-align:center;font-weight:700"><span class="jp" lang="ja">店員さんへ：下のボタンを押してください</span><br><small>점원에게: 아래 버튼을 눌러 주세요</small></div>
+   ${Object.entries(ALG_ANS).map(([k,v])=>`<button data-ans="${k}"><span class="jp" lang="ja">${v[0]}</span><small>${v[1]}</small></button>`).join('')}</div>`;
+ $('algBody').querySelectorAll('[data-ans]').forEach(b=>b.addEventListener('click',()=>{const v=ALG_ANS[b.dataset.ans];
+  $('algBody').innerHTML=`<div class="body res ${v[2]}" role="status" style="min-height:46vh"><span class="jp" lang="ja" style="font-size:22px">${v[0]}</span><b>${v[3]}</b><p>${v[4]}</p></div><button class="btn main" id="algAgain">다시 물어보기</button>`;
+  $('alg').scrollTop=0;$('algAgain').addEventListener('click',openAlg);$('algAgain').focus();}));
+ $('alg').classList.remove('hide');$('alg').scrollTop=0;document.body.style.overflow='hidden';$('algClose').focus();}
+function closeAlg(){$('alg').classList.add('hide');document.body.style.overflow='';}
+$('algClose').addEventListener('click',closeAlg);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('alg').classList.contains('hide'))closeAlg();});
 
 // ===== 4. 긴급 =====
 const HOTLINE='+81-50-3816-2787'; // 일본 정부 관광청(JNTO) 여행자 상담 전화 · 한국어 · 24시간
@@ -653,7 +718,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').classList.contain
 
 // ===== 화면 바꾸기 (주소 # 기준) =====
 const VIEWS={today:vToday,cards:vCards,sos:vSos,prep:vPrep,menu:vMenu,setup:vSetup};
-function route(){closeBig();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'setup';
+function route(){closeBig();closeAlg();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'setup';
  VIEWS[v]();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('sosBtn').classList.toggle('hide',v==='sos'||v==='setup');document.querySelector('.tabs').classList.toggle('hide',v==='setup');$('setupBar').classList.toggle('hide',v!=='setup');scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 // 인터넷 없이도 열리도록 오프라인 도우미 등록 (웹 주소로 열었을 때만)
