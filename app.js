@@ -192,12 +192,21 @@ function vConfirm(text,r){const {items,hotel,dates}=r;
 
 // ===== 3. 보여주기 카드 =====
 function vCards(){head('보여주기 카드','상황을 누르면 큰 글씨로 보여 줘요.');
- V.innerHTML=`<div class="tiles">${Object.keys(PH).map(k=>[k,phrases(k)]).map(([k,v])=>`<button class="tile" data-cat="${k}"><b>${k}</b><span class="j jp" lang="ja">${v.jp}</span><em>${v.list.length}개 문장</em></button>`).join('')}</div>
+ V.innerHTML=`<div class="tiles">${Object.keys(PH).map(k=>[k,phrases(k)]).map(([k,v])=>`<button class="tile" data-cat="${k}"><b>${k}</b><span class="j jp" lang="ja">${v.jp}</span><em>${k==='편의점'?talkDeck().length:v.list.length}개 문장</em></button>`).join('')}</div>
   <div class="tip">말하지 않아도 괜찮아요. 휴대폰 화면을 점원에게 그대로 보여 주세요.</div>`;
  V.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>vPhrases(b.dataset.cat)));}
-function vPhrases(cat){const c=phrases(cat);head(cat,'문장을 누르면 크게 보여 줘요.');
- V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${cat==='식당'?algBox():''}${c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
- $('back').addEventListener('click',vCards);
+// 편의점 계산대 대화: 점원이 묻는 말 바로 밑에 대답을 보여 줌 (「보여주기」 탭과 메뉴판의 「편의점」에서 같이 씀)
+const talkDeck=()=>[...HEAR.flatMap(h=>h.a.map(x=>x.slice(1))),...PH['편의점'].list]; // 크게 보기에서 넘겨 볼 문장 전체
+function talkHtml(){let n=0; // n = talkDeck에서 몇 번째 문장인지
+ const row=(t,[j,k,r])=>`<button class="ans1" data-t="${n++}">${t?`<b>${t}</b>`:''}<span class="jp" lang="ja">${j}</span><span>${k}</span><small>${r}</small></button>`;
+ return `<div class="tip">대답을 점원에게 보여 주세요. 누르면 글씨가 커져요.</div>
+  ${HEAR.map(h=>`<div class="card qa"><small>점원이 물어봐요</small><b class="say1">「${h.say}」</b><div><span class="jp" lang="ja">${h.jp}</span><br>${h.ko}</div>
+   ${h.a.length?`<small class="me">이렇게 대답하세요</small>${h.a.map(([t,...p])=>row(t,p)).join('')}`:`<div class="todo">${h.note}</div>`}</div>`).join('')}
+  <h2 class="grp">내가 먼저 물어볼 때</h2>${PH['편의점'].list.map(p=>row('',p)).join('')}`;}
+function bindTalk(){V.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>openBig(talkDeck(),+b.dataset.t,'편의점')));}
+function vPhrases(cat){const c=phrases(cat);head(cat,cat==='편의점'?'점원이 묻는 말 밑에 대답이 있어요.':'문장을 누르면 크게 보여 줘요.');
+ V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${cat==='식당'?algBox():''}${cat==='편의점'?talkHtml():c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
+ $('back').addEventListener('click',vCards);if(cat==='편의점')bindTalk();
  $('algPick')?.addEventListener('click',vAllergy);$('algShow')?.addEventListener('click',openAlg);
  V.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>openBig(c.list,+b.dataset.i,cat)));scrollTo(0,0);}
 
@@ -297,16 +306,31 @@ let menuCat=Object.keys(menus())[0];
 const FIG={'꼬치':{t:'닭 부위 그림',h:520},'야키니쿠':{t:'소 부위 그림',h:500}};
 function fitFig(){V.querySelectorAll('.figbox').forEach(b=>{b.firstElementChild.style.transform='scale('+(b.clientWidth/682)+')';});}
 addEventListener('resize',fitFig);
-function vMenu(){head('메뉴판','먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat];
+// 편의점: 직접 집는 것은 '어디 있어요?', 점원이 꺼내 주는 것은 '주세요' 문장으로 보여 줌
+const isFind=x=>!!x&&!x.ask;
+const showCard=([j,r,k,,,x])=>isFind(x)?[j+'は\nどこに\nありますか？',k+' 어디 있어요?',r+'와 도코니 아리마스카?']:[j+'を\nください。',k+' 주세요.',r+'오 쿠다사이'];
+// 편의점은 「음식 고르기」와 「계산대에서」 두 화면으로 나눔
+let cvTab='food';
+const cvTabs=()=>`<div class="row2">${[['food','음식 고르기'],['talk','계산대에서']].map(([k,t])=>`<button class="btn seg ${cvTab===k?'on':''}" data-cv="${k}" aria-pressed="${cvTab===k}">${t}</button>`).join('')}</div>`;
+// 묶음 제목: 묶음이 바뀌는 첫 음식 앞에만 넣음
+const groupHead=(list,i)=>{const x=list[i][5];if(!x||(i&&isFind(list[i-1][5])===isFind(x)))return '';
+ return `<h2 class="grp">${isFind(x)?'직접 집어서 계산대로':'계산대 점원에게 말하기'}</h2>`;};
+function vMenu(){const cv=menuCat==='편의점';head('메뉴판',cv?'못 찾겠으면 눌러서 점원에게 보여 주세요.':'먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat],talk=cv&&cvTab==='talk';
+ if(talk)$('hDesc').textContent='점원이 묻는 말 밑에 대답이 있어요.';
  V.innerHTML=`<div class="chips">${Object.keys(menus()).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
   ${fig?`<div class="card fig"><b class="ft">${fig.t}</b><p class="muted">그림을 누르면 크게 볼 수 있어요. 아래 번호를 누르면 그 메뉴로 가요.</p>
    <button class="figbox" id="figBtn" style="aspect-ratio:682/${fig.h}" aria-label="${fig.t} 크게 보기"><div class="figin" style="height:${fig.h}px"></div><span class="zh">🔍 눌러서 크게 보기</span></button>
    <div class="legend">${list.map(([j,r,k,d,n])=>`<button data-go="${n}"><i>${n}</i><span class="jp" lang="ja">${j}</span><span>${k}</span></button>`).join('')}</div></div>`:''}
-  ${list.map(([j,r,k,d,n],i)=>`<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div><p>${d}</p><button class="btn" data-o="${i}">이거 주세요 (크게 보여주기)</button></div>`).join('')}`;
+  ${cv?cvTabs():''}${cv&&!talk?'<div class="tip">값은 대략이에요. 가게와 때에 따라 달라요. 알레르기가 있으면 포장 뒷면을 꼭 확인하세요.</div>':''}
+  ${talk?talkHtml():list.map(([j,r,k,d,n,x],i)=>`${groupHead(list,i)}<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}${x?`<div class="food" data-f="${x.pic}" aria-hidden="true"></div>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div>${x?`<div class="tags"><span class="tag">${x.price}</span>${x.own?'<span class="tag own">직접 먹어 봤어요</span>':''}</div>`:''}<p>${d}</p><button class="btn" data-o="${i}">${isFind(x)?'어디 있어요?':'이거 주세요'} (크게 보여주기)</button></div>`).join('')}`;
+ // index.html에 있는 음식 그림을 카드에 넣음
+ V.querySelectorAll('[data-f]').forEach(b=>{const tp=document.getElementById('food-'+b.dataset.f);if(tp)b.appendChild(tp.content.cloneNode(true));else b.remove();});
+ if(talk)bindTalk();
+ V.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',()=>{cvTab=b.dataset.cv;vMenu();scrollTo(0,0);}));
  if(fig){const tp=document.getElementById('fig-'+menuCat);if(tp)V.querySelector('.figin').appendChild(tp.content.cloneNode(true));fitFig();$('figBtn').addEventListener('click',()=>openZoom(menuCat));}
- V.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.m;vMenu();}));
+ V.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.m;cvTab='food';vMenu();}));
  V.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=$('mi-'+b.dataset.go);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');}));
- V.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>openBig(list.map(([j,r,k])=>[j+'を\nください。',k+' 주세요.',r+'오 쿠다사이']),+b.dataset.o,menuCat)));}
+ V.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>openBig(list.map(showCard),+b.dataset.o,menuCat)));}
 
 // ===== 그림 크게 보기 (확대·축소 버튼 + 손가락으로 밀어서 보기) =====
 let zs=1,zh=520;
