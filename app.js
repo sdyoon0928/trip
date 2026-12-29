@@ -312,28 +312,46 @@ const showCard=([j,r,k,,,x])=>isFind(x)?[j+'は\nどこに\nありますか？',
 // 편의점은 「음식 고르기」와 「계산대에서」 두 화면으로 나눔
 let cvTab='food';
 const cvTabs=()=>`<div class="row2">${[['food','음식 고르기'],['talk','계산대에서']].map(([k,t])=>`<button class="btn seg ${cvTab===k?'on':''}" data-cv="${k}" aria-pressed="${cvTab===k}">${t}</button>`).join('')}</div>`;
-// 묶음 제목: 묶음이 바뀌는 첫 음식 앞에만 넣음
-const groupHead=(list,i)=>{const x=list[i][5];if(!x||(i&&isFind(list[i-1][5])===isFind(x)))return '';
- return `<h2 class="grp">${isFind(x)?'직접 집어서 계산대로':'계산대 점원에게 말하기'}</h2>`;};
+// 편의점 음식은 묶음(g)으로 보여 줌: 첫 화면 = 작은 칸 2개씩, 누르면 = 그 묶음의 음식 하나씩
+let cvG='',cvN=0; // cvG 지금 연 묶음 이름('' = 목록), cvN 묶음 안에서 고른 음식 번호
+const cvGroups=()=>{const m=new Map();MENU['편의점'].forEach(f=>{const g=f[5].g;m.set(g,[...(m.get(g)||[]),f]);});return m;};
+const cvCount=fs=>fs.reduce((n,f)=>n+(f[5].kinds?.length||0),fs.length>1?fs.length:0); // 칸에 적는 종류 수
+function cvTiles(){const gs=[...cvGroups()];
+ const part=(t,ask)=>`<h2 class="grp">${t}</h2><div class="ftiles">${gs.filter(([,fs])=>!!fs[0][5].ask===ask).map(([g,fs])=>`<button class="ftile" data-g="${g}"><span class="food" data-f="${fs[0][5].pic}" aria-hidden="true"></span><b>${g}</b><small>${cvCount(fs)?'종류 '+cvCount(fs)+'가지':'자세히 보기'}</small></button>`).join('')}</div>`;
+ return `<div class="tip">음식을 누르면 설명과 종류가 나와요.</div>${part('직접 집어서 계산대로',false)}${part('계산대 점원에게 말하기',true)}`;}
+// 음식 그림 넣기: index.html의 <template id="food-이름">을 복사
+function putFood(){V.querySelectorAll('[data-f]').forEach(b=>{const tp=document.getElementById('food-'+b.dataset.f);if(tp)b.appendChild(tp.content.cloneNode(true));else b.remove();});}
+// 묶음 하나를 자세히 보기
+function vFood(){const fs=cvGroups().get(cvG),f=fs[cvN],[j,r,k,d,,x]=f;head(cvG,isFind(x)?'못 찾겠으면 눌러서 점원에게 보여 주세요.':'눌러서 점원에게 보여 주세요.');
+ V.innerHTML=`<button class="btn" id="back">◀ 편의점 음식 목록으로</button>
+  ${fs.length>1?`<div class="chips">${fs.map((y,n)=>`<button class="chip ${n===cvN?'on':''}" data-n="${n}" aria-pressed="${n===cvN}">${y[5].name||y[2]}</button>`).join('')}</div>`:''}
+  <div class="card mi"><div class="food" data-f="${x.pic}" aria-hidden="true"></div><div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div>
+   <div class="tags"><span class="tag">${x.price}</span>${x.own?'<span class="tag own">직접 먹어 봤어요</span>':''}</div><p>${d}</p>
+   <button class="btn main" id="foodShow">${isFind(x)?'어디 있어요?':'이거 주세요'} (크게 보여주기)</button>${x.kinds?kindsHtml(x.kinds):''}</div>
+  <div class="tip">값은 대략이에요. 가게와 때에 따라 달라요. 알레르기가 있으면 포장 뒷면을 꼭 확인하세요.</div>`;
+ putFood();
+ $('back').addEventListener('click',()=>{const g=cvG;cvG='';vMenu();const t=V.querySelector(`[data-g="${g}"]`);t.scrollIntoView({block:'center'});t.focus({preventScroll:true});}); // 보던 칸으로 돌아감
+ V.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{cvN=+b.dataset.n;vFood();}));
+ $('foodShow').addEventListener('click',()=>openBig([showCard(f)],0,cvG));
+ V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>openBig(x.kinds.map(([j,r,k])=>showCard([j,r,k,'',0,x])),+b.dataset.k,k)));scrollTo(0,0);}
 // 컵라면처럼 맛이 여러 가지인 것: 카드 안에 종류를 보여 줌
-const kindsHtml=(ks,i)=>`<div class="kinds"><b>다른 종류도 있어요</b>${ks.map(([j,r,k,d],n)=>`<button data-k="${i}-${n}"><span class="jp" lang="ja">${j}</span><strong>${k}</strong><small>${d}</small></button>`).join('')}</div>`;
-function vMenu(){const cv=menuCat==='편의점';head('메뉴판',cv?'못 찾겠으면 눌러서 점원에게 보여 주세요.':'먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat],talk=cv&&cvTab==='talk';
+const kindsHtml=ks=>`<div class="kinds"><b>종류 ${ks.length}가지 (누르면 크게 보여요)</b>${ks.map(([j,r,k,d],n)=>`<button data-k="${n}"><span class="jp" lang="ja">${j}</span><strong>${k}</strong><small>${d}</small></button>`).join('')}</div>`;
+function vMenu(){const cv=menuCat==='편의점';if(cv&&cvG){vFood();return;}head('메뉴판',cv?'먹고 싶은 걸 누르세요.':'먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat],talk=cv&&cvTab==='talk';
  if(talk)$('hDesc').textContent='점원이 묻는 말 밑에 대답이 있어요.';
  V.innerHTML=`<div class="chips">${Object.keys(menus()).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
   ${talk?'':'<button class="btn cam" id="camBtn">📷 메뉴판을 카메라로 번역하는 방법</button>'}
   ${fig?`<div class="card fig"><b class="ft">${fig.t}</b><p class="muted">그림을 누르면 크게 볼 수 있어요. 아래 번호를 누르면 그 메뉴로 가요.</p>
    <button class="figbox" id="figBtn" style="aspect-ratio:682/${fig.h}" aria-label="${fig.t} 크게 보기"><div class="figin" style="height:${fig.h}px"></div><span class="zh">🔍 눌러서 크게 보기</span></button>
    <div class="legend">${list.map(([j,r,k,d,n])=>`<button data-go="${n}"><i>${n}</i><span class="jp" lang="ja">${j}</span><span>${k}</span></button>`).join('')}</div></div>`:''}
-  ${cv?cvTabs():''}${cv&&!talk?'<div class="tip">값은 대략이에요. 가게와 때에 따라 달라요. 알레르기가 있으면 포장 뒷면을 꼭 확인하세요.</div>':''}
-  ${talk?talkHtml():list.map(([j,r,k,d,n,x],i)=>`${groupHead(list,i)}<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}${x?`<div class="food" data-f="${x.pic}" aria-hidden="true"></div>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div>${x?`<div class="tags"><span class="tag">${x.price}</span>${x.own?'<span class="tag own">직접 먹어 봤어요</span>':''}</div>`:''}<p>${d}</p><button class="btn" data-o="${i}">${isFind(x)?'어디 있어요?':'이거 주세요'} (크게 보여주기)</button>${x?.kinds?kindsHtml(x.kinds,i):''}</div>`).join('')}`;
- // index.html에 있는 음식 그림을 카드에 넣음
- V.querySelectorAll('[data-f]').forEach(b=>{const tp=document.getElementById('food-'+b.dataset.f);if(tp)b.appendChild(tp.content.cloneNode(true));else b.remove();});
+  ${cv?cvTabs():''}
+  ${talk?talkHtml():cv?cvTiles():list.map(([j,r,k,d,n],i)=>`<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div><p>${d}</p><button class="btn" data-o="${i}">이거 주세요 (크게 보여주기)</button></div>`).join('')}`;
+ putFood();
+ V.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{cvG=b.dataset.g;cvN=0;vFood();}));
  if(talk)bindTalk();
  $('camBtn')?.addEventListener('click',()=>openGuide({title:'카메라로 번역하기',steps:CAMERA})); // Google 번역 앱 쓰는 법
- V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const [i,n]=b.dataset.k.split('-').map(Number);openBig(list[i][5].kinds.map(([j,r,k])=>showCard([j,r,k,'',0,{}])),n,list[i][2]);}));
  V.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',()=>{cvTab=b.dataset.cv;vMenu();scrollTo(0,0);}));
  if(fig){const tp=document.getElementById('fig-'+menuCat);if(tp)V.querySelector('.figin').appendChild(tp.content.cloneNode(true));fitFig();$('figBtn').addEventListener('click',()=>openZoom(menuCat));}
- V.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.m;cvTab='food';vMenu();}));
+ V.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.m;cvTab='food';cvG='';vMenu();}));
  V.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const c=$('mi-'+b.dataset.go);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('hit');void c.offsetWidth;c.classList.add('hit');}));
  V.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>openBig(list.map(showCard),+b.dataset.o,menuCat)));}
 
@@ -359,7 +377,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').classList.contain
 
 // ===== 화면 바꾸기 (주소 # 기준) =====
 const VIEWS={today:vToday,cards:vCards,sos:vSos,prep:vPrep,menu:vMenu,setup:vSetup};
-function route(){closeBig();closeAlg();closeGuide();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'setup';
+function route(){cvG='';closeBig();closeAlg();closeGuide();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'setup';
  VIEWS[v]();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('sosBtn').classList.toggle('hide',v==='sos'||v==='setup');document.querySelector('.tabs').classList.toggle('hide',v==='setup');$('setupBar').classList.toggle('hide',v!=='setup');scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 // 인터넷 없이도 열리도록 오프라인 도우미 등록 (웹 주소로 열었을 때만)

@@ -100,6 +100,10 @@ select.in{appearance:auto}
 /* 편의점 (음식 그림·값) */
 .food{margin-bottom:12px;border-radius:12px;background:#FBF0DA;overflow:hidden}
 .food svg{display:block;width:100%;height:150px}
+.ftiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ftile{display:grid;gap:2px;padding:10px 10px 14px;text-align:center;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+.ftile .food{display:block;margin-bottom:6px}.ftile .food svg{height:92px}
+.ftile b{font-size:21px}.ftile small{font-size:16px;color:var(--brand);font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
 .tag.own{background:var(--cream);color:var(--brand);font-weight:700}
 .grp{margin:10px 0 0;font-size:23px;color:var(--navy)}
