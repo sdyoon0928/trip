@@ -18,7 +18,6 @@
 
 ## 관련 링크
 
-- Figma 화면: https://www.figma.com/design/D7DhR3MFV6cXxBJGNcmMbl
 - Claude에서 본 웹 앱 시제품: https://claude.ai/artifact/YCPVvSb2ZXJtz6NnGaDKxt
 
 ---
