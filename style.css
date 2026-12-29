@@ -102,6 +102,9 @@ select.in{appearance:auto}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
 .tag.own{background:var(--cream);color:var(--brand);font-weight:700}
 .grp{margin:10px 0 0;font-size:23px;color:var(--navy)}
+.kinds{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.kinds button{display:grid;gap:1px;min-height:56px;padding:10px 14px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.mi .kinds .jp{font-size:20px}.kinds strong{color:var(--brand);font-size:18px}.kinds small{font-size:16px;color:var(--soft)}
 .seg.on{background:var(--navy);color:var(--card)}
 /* 계산대 대화 (점원 질문 + 대답) */
 .qa{display:grid;gap:8px}

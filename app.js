@@ -315,6 +315,8 @@ const cvTabs=()=>`<div class="row2">${[['food','음식 고르기'],['talk','계�
 // 묶음 제목: 묶음이 바뀌는 첫 음식 앞에만 넣음
 const groupHead=(list,i)=>{const x=list[i][5];if(!x||(i&&isFind(list[i-1][5])===isFind(x)))return '';
  return `<h2 class="grp">${isFind(x)?'직접 집어서 계산대로':'계산대 점원에게 말하기'}</h2>`;};
+// 컵라면처럼 맛이 여러 가지인 것: 카드 안에 종류를 보여 줌
+const kindsHtml=(ks,i)=>`<div class="kinds"><b>다른 종류도 있어요</b>${ks.map(([j,r,k,d],n)=>`<button data-k="${i}-${n}"><span class="jp" lang="ja">${j}</span><strong>${k}</strong><small>${d}</small></button>`).join('')}</div>`;
 function vMenu(){const cv=menuCat==='편의점';head('메뉴판',cv?'못 찾겠으면 눌러서 점원에게 보여 주세요.':'먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat],talk=cv&&cvTab==='talk';
  if(talk)$('hDesc').textContent='점원이 묻는 말 밑에 대답이 있어요.';
  V.innerHTML=`<div class="chips">${Object.keys(menus()).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
@@ -322,10 +324,11 @@ function vMenu(){const cv=menuCat==='편의점';head('메뉴판',cv?'못 찾겠�
    <button class="figbox" id="figBtn" style="aspect-ratio:682/${fig.h}" aria-label="${fig.t} 크게 보기"><div class="figin" style="height:${fig.h}px"></div><span class="zh">🔍 눌러서 크게 보기</span></button>
    <div class="legend">${list.map(([j,r,k,d,n])=>`<button data-go="${n}"><i>${n}</i><span class="jp" lang="ja">${j}</span><span>${k}</span></button>`).join('')}</div></div>`:''}
   ${cv?cvTabs():''}${cv&&!talk?'<div class="tip">값은 대략이에요. 가게와 때에 따라 달라요. 알레르기가 있으면 포장 뒷면을 꼭 확인하세요.</div>':''}
-  ${talk?talkHtml():list.map(([j,r,k,d,n,x],i)=>`${groupHead(list,i)}<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}${x?`<div class="food" data-f="${x.pic}" aria-hidden="true"></div>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div>${x?`<div class="tags"><span class="tag">${x.price}</span>${x.own?'<span class="tag own">직접 먹어 봤어요</span>':''}</div>`:''}<p>${d}</p><button class="btn" data-o="${i}">${isFind(x)?'어디 있어요?':'이거 주세요'} (크게 보여주기)</button></div>`).join('')}`;
+  ${talk?talkHtml():list.map(([j,r,k,d,n,x],i)=>`${groupHead(list,i)}<div class="card mi" id="mi-${n||i}">${n?`<i class="no">${n}</i>`:''}${x?`<div class="food" data-f="${x.pic}" aria-hidden="true"></div>`:''}<div class="jp" lang="ja">${j}</div><div class="k">${r} · ${k}</div>${x?`<div class="tags"><span class="tag">${x.price}</span>${x.own?'<span class="tag own">직접 먹어 봤어요</span>':''}</div>`:''}<p>${d}</p><button class="btn" data-o="${i}">${isFind(x)?'어디 있어요?':'이거 주세요'} (크게 보여주기)</button>${x?.kinds?kindsHtml(x.kinds,i):''}</div>`).join('')}`;
  // index.html에 있는 음식 그림을 카드에 넣음
  V.querySelectorAll('[data-f]').forEach(b=>{const tp=document.getElementById('food-'+b.dataset.f);if(tp)b.appendChild(tp.content.cloneNode(true));else b.remove();});
  if(talk)bindTalk();
+ V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const [i,n]=b.dataset.k.split('-').map(Number);openBig(list[i][5].kinds.map(([j,r,k])=>showCard([j,r,k,'',0,{}])),n,list[i][2]);}));
  V.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',()=>{cvTab=b.dataset.cv;vMenu();scrollTo(0,0);}));
  if(fig){const tp=document.getElementById('fig-'+menuCat);if(tp)V.querySelector('.figin').appendChild(tp.content.cloneNode(true));fitFig();$('figBtn').addEventListener('click',()=>openZoom(menuCat));}
  V.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.m;cvTab='food';vMenu();}));
