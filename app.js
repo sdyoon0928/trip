@@ -278,12 +278,12 @@ function openGuide(g){gd={i:0,...g};showGuide();$('guide').classList.remove('hid
 function openPrep(n){const [title,,steps]=prepList()[n];openGuide({title,steps,prep:n});}
 function openArrive(){openGuide({title:'공항에 도착하면',steps:[...ARRIVE,...city().arrive,ARRIVE_END]});}
 // 다른 사이트에서 찾을 버튼을 그림으로 보여 줌 (진짜 버튼으로 착각하지 않게 점선 상자 + 설명을 붙임)
-function showBtn(b){return `<div class="gb"><small>사이트에서 이걸 찾으세요</small><div>${b[1]?`<span>${b[0]}</span><b class="sel">${b[1]}</b>`:`<b>${b[0]}</b>`}</div></div>`;}
+function showBtn(b,where='사이트'){return `<div class="gb"><small>${where}에서 이걸 찾으세요</small><div>${b[1]?`<span>${b[0]}</span><b class="sel">${b[1]}</b>`:`<b>${b[0]}</b>`}</div></div>`;}
 function showGuide(){const x=gd.steps[gd.i],o=typeof x==='string'?{t:x}:x,last=gd.i===gd.steps.length-1,isPrep=gd.prep!==undefined;
  $('gTitle').textContent=gd.title;
  $('gBody').innerHTML=`<div class="gn">${gd.i+1} / ${gd.steps.length}</div>
   ${o.sign?`<div class="gs"><span class="jp" lang="ja">${o.sign[0]}</span><small>${o.sign[1]}</small></div>`:''}<div class="gt">${o.t}</div>
-  ${o.show?showBtn(o.show):''}
+  ${o.show?showBtn(o.show,o.where):''}
   ${o.link?`<a class="btn main" href="${o.link[1]}" target="_blank" rel="noopener">${o.link[0]}</a>`:''}
   ${o.s?`<div class="gsm">${o.s}</div>`:''}
   ${isPrep&&(gd.i===0||o.ask)?'<button class="say" id="gAsk">가족에게 부탁하기</button><div class="br" id="gMsg" role="status" style="font-size:16px"></div>':''}`;
@@ -320,6 +320,7 @@ const kindsHtml=(ks,i)=>`<div class="kinds"><b>다른 종류도 있어요</b>${k
 function vMenu(){const cv=menuCat==='편의점';head('메뉴판',cv?'못 찾겠으면 눌러서 점원에게 보여 주세요.':'먹고 싶은 걸 누르고 점원에게 보여 주세요.');const list=menus()[menuCat],fig=FIG[menuCat],talk=cv&&cvTab==='talk';
  if(talk)$('hDesc').textContent='점원이 묻는 말 밑에 대답이 있어요.';
  V.innerHTML=`<div class="chips">${Object.keys(menus()).map(k=>`<button class="chip ${k===menuCat?'on':''}" data-m="${k}" aria-pressed="${k===menuCat}">${k}</button>`).join('')}</div>
+  ${talk?'':'<button class="btn cam" id="camBtn">📷 메뉴판을 카메라로 번역하는 방법</button>'}
   ${fig?`<div class="card fig"><b class="ft">${fig.t}</b><p class="muted">그림을 누르면 크게 볼 수 있어요. 아래 번호를 누르면 그 메뉴로 가요.</p>
    <button class="figbox" id="figBtn" style="aspect-ratio:682/${fig.h}" aria-label="${fig.t} 크게 보기"><div class="figin" style="height:${fig.h}px"></div><span class="zh">🔍 눌러서 크게 보기</span></button>
    <div class="legend">${list.map(([j,r,k,d,n])=>`<button data-go="${n}"><i>${n}</i><span class="jp" lang="ja">${j}</span><span>${k}</span></button>`).join('')}</div></div>`:''}
@@ -328,6 +329,7 @@ function vMenu(){const cv=menuCat==='편의점';head('메뉴판',cv?'못 찾겠�
  // index.html에 있는 음식 그림을 카드에 넣음
  V.querySelectorAll('[data-f]').forEach(b=>{const tp=document.getElementById('food-'+b.dataset.f);if(tp)b.appendChild(tp.content.cloneNode(true));else b.remove();});
  if(talk)bindTalk();
+ $('camBtn')?.addEventListener('click',()=>openGuide({title:'카메라로 번역하기',steps:CAMERA})); // Google 번역 앱 쓰는 법
  V.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{const [i,n]=b.dataset.k.split('-').map(Number);openBig(list[i][5].kinds.map(([j,r,k])=>showCard([j,r,k,'',0,{}])),n,list[i][2]);}));
  V.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',()=>{cvTab=b.dataset.cv;vMenu();scrollTo(0,0);}));
  if(fig){const tp=document.getElementById('fig-'+menuCat);if(tp)V.querySelector('.figin').appendChild(tp.content.cloneNode(true));fitFig();$('figBtn').addEventListener('click',()=>openZoom(menuCat));}
