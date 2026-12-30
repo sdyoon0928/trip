@@ -2,7 +2,7 @@
 // - 인터넷이 될 때: 항상 새 파일을 먼저 받아 와요. 그래서 파일을 고쳐서 다시 올리면 바로 반영돼요.
 // - 인터넷이 끊겼을 때: 마지막으로 받아 둔 파일을 보여 줘요. (일본에서 데이터가 끊겨도 열림)
 // 파일 목록을 바꾸면 아래 VERSION 숫자만 올려 주세요.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'travel-brochure-' + VERSION;
 const SHELL = ['./', './index.html', './style.css', './pics.js', './data.js', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
