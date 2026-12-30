@@ -11,7 +11,7 @@
 
 | 폴더·파일 | 내용 | GitHub에 올림 |
 |---|---|---|
-| `index.html`, `style.css`, `data.js`, `app.js`, `manifest.webmanifest`, `sw.js`, `icons/` | 여행브로셔 **웹 앱** (GitHub Pages로 바로 열림) | ✅ |
+| `index.html`, `style.css`, `pics.js`, `data.js`, `app.js`, `manifest.webmanifest`, `sw.js`, `icons/` | 여행브로셔 **웹 앱** (GitHub Pages로 바로 열림) | ✅ |
 | `planning_보관/` | 기획서 초안, 자료조사 요약 | ❌ 아이디어 보호를 위해 컴퓨터에만 보관 (`.gitignore`) |
 | `design/` | Figma 화면 디자인 링크와 미리보기 | ✅ |
 | `brochure/` | 오사카 4박 5일 브로셔 원본 (PDF·HTML·모바일 페이지·디자인 원본·만든 스크립트) | ❌ 개인정보가 있어 컴퓨터에만 보관 (`.gitignore`) |
@@ -32,8 +32,9 @@
 |---|---|
 | `data.js` | 일본어 문장·메뉴·준비 내용·도시. **글을 고칠 때는 거의 이 파일만 고쳐요.** |
 | `style.css` | 색·글자 크기·버튼 모양 |
+| `pics.js` | 지진·호텔·입국카드의 행동 그림. `data.js`에서 `pic:'이름'`으로 불러와요 |
 | `app.js` | 버튼을 눌렀을 때의 동작 |
-| `index.html` | 화면의 틀과 부위 그림. 위 세 파일을 불러와요 (거의 안 고쳐요) |
+| `index.html` | 화면의 틀과 부위 그림. 위 네 파일을 불러와요 (거의 안 고쳐요) |
 | `manifest.webmanifest` | 「홈 화면에 추가」했을 때의 앱 이름·아이콘·색 |
 | `sw.js` | 인터넷이 끊겨도 앱이 열리게 해 주는 오프라인 도우미 |
 | `icons/` | 앱 아이콘 그림 |

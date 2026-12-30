@@ -44,7 +44,8 @@ function head(t,d){$('hTitle').textContent=t;$('hDesc').textContent=d;document.t
 let deck=[],pos=0;
 function openBig(list,i,label){deck=list;pos=i;$('big').dataset.label=label;showBig();$('big').classList.remove('hide');document.body.style.overflow='hidden';$('bigClose').focus();}
 function showBig(){$('bigMsg').textContent='';const [j,k,r]=deck[pos];$('bigJp').textContent=j;$('bigKo').textContent=k;$('bigRd').textContent=r?'읽는 법: '+r:'';$('bigCount').textContent=`${$('big').dataset.label} · ${pos+1} / ${deck.length}`;$('bigPrev').disabled=pos===0;$('bigNext').disabled=pos===deck.length-1;}
-function closeBig(){$('big').classList.add('hide');document.body.style.overflow='';try{speechSynthesis.cancel();}catch(e){}}
+function closeBig(){$('big').classList.add('hide');document.body.style.overflow=$('guide').classList.contains('hide')?'':'hidden'; // 한 단계씩 보기 위에서 열었으면 그 화면으로 돌아감
+ try{speechSynthesis.cancel();}catch(e){}}
 $('bigClose').addEventListener('click',closeBig);
 $('bigPrev').addEventListener('click',()=>{if(pos>0){pos--;showBig();}});
 $('bigNext').addEventListener('click',()=>{if(pos<deck.length-1){pos++;showBig();}});
@@ -57,7 +58,7 @@ $('bigSay').addEventListener('click',async()=>{$('bigMsg').textContent='';
   if(!jaVoice){$('bigMsg').textContent='이 휴대폰에는 일본어 목소리가 없어서 읽을 수 없어요. 휴대폰 설정의 「텍스트 음성 변환(TTS)」에서 일본어 음성을 추가하면 읽어 줘요.';return;}
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(deck[pos][0].replace(/\n/g,''));u.voice=jaVoice;u.lang=jaVoice.lang;u.rate=.85;speechSynthesis.speak(u);}
  catch(e){$('bigMsg').textContent='이 화면에서는 소리를 낼 수 없어요.';}});
-addEventListener('keydown',e=>{if($('big').classList.contains('hide'))return;if(e.key==='Escape')closeBig();if(e.key==='ArrowLeft')$('bigPrev').click();if(e.key==='ArrowRight')$('bigNext').click();});
+addEventListener('keydown',e=>{if($('big').classList.contains('hide'))return;if(e.key==='Escape'){closeBig();e.stopImmediatePropagation();}if(e.key==='ArrowLeft')$('bigPrev').click();if(e.key==='ArrowRight')$('bigNext').click();});
 
 // ===== 1. 시작 설정 =====
 function vSetup(){head('여행 준비를 시작해요','세 가지만 적어 두면 돼요. 나중에 바꿀 수 있어요.');
@@ -205,7 +206,8 @@ function talkHtml(){let n=0; // n = talkDeck에서 몇 번째 문장인지
   <h2 class="grp">내가 먼저 물어볼 때</h2>${PH['편의점'].list.map(p=>row('',p)).join('')}`;}
 function bindTalk(){V.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>openBig(talkDeck(),+b.dataset.t,'편의점')));}
 function vPhrases(cat){const c=phrases(cat);head(cat,cat==='편의점'?'점원이 묻는 말 밑에 대답이 있어요.':'문장을 누르면 크게 보여 줘요.');
- V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${cat==='식당'?algBox():''}${cat==='편의점'?talkHtml():c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
+ V.innerHTML=`<button class="btn" id="back">◀ 상황 목록으로</button>${cat==='식당'?algBox():''}${cat==='호텔'?'<button class="btn main" id="goCheckin">호텔 체크인 순서 보기</button>':''}${cat==='지진'?'<a class="btn main" href="#quake">지진 행동 방법 보기</a>':''}${cat==='편의점'?talkHtml():c.list.map((p,i)=>`<button class="ph" data-i="${i}"><span class="jp" lang="ja">${p[0]}</span><span>${p[1]}</span></button>`).join('')}`;
+ $('goCheckin')?.addEventListener('click',openCheckin);
  $('back').addEventListener('click',vCards);if(cat==='편의점')bindTalk();
  $('algPick')?.addEventListener('click',vAllergy);$('algShow')?.addEventListener('click',openAlg);
  V.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>openBig(c.list,+b.dataset.i,cat)));scrollTo(0,0);}
@@ -241,7 +243,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('alg').classList.contains
 
 // ===== 4. 긴급 =====
 function vSos(){head('긴급 도움','이 화면을 기사님·경찰에게 보여 주세요.');const h=st.hotel,has=h.name||h.addr,c=city().consul;
- V.innerHTML=`
+ V.innerHTML=`<a class="btn quakebtn" href="#quake">⚠ 지진이 났어요</a>
   <div class="card em"><div class="lead">① 이 호텔로 가 주세요</div><div class="bigtxt jp" lang="ja">このホテルまで<br>お願いします。</div>
    ${has?`<div style="font-size:22px;font-weight:700">${esc(h.name)}</div><div class="jp" lang="ja" style="font-size:20px">${esc(h.addr)}</div>${h.tel?`<div class="num">전화 ${esc(h.tel)}</div>`:''}
    <div style="display:grid;gap:10px;margin-top:12px">${h.tel?`<a class="btn main" href="tel:${esc(h.tel.replace(/[^+\d]/g,''))}">호텔에 전화하기</a>`:''}<a class="btn" href="${esc(mapUrl(h.addr||h.name))}" target="_blank" rel="noopener">호텔까지 길 찾기</a></div>`
@@ -261,14 +263,27 @@ function vSos(){head('긴급 도움','이 화면을 기사님·경찰에게 보�
  $('sickCard').addEventListener('click',()=>openBig(PH['아플 때'].list,0,'아플 때'));
  $('helpCard').addEventListener('click',()=>openBig(PH['도움 요청'].list,0,'도움 요청'));}
 
+// ===== 4-1. 지진이 나면 (첫 화면 = 지금 할 일 + 「어디에 계세요?」 그림 칸, 누르면 = 한 단계씩 보기) =====
+function vQuake(){head('지진이 나면','먼저 내 몸을 지키세요.');const f=QUAKE[0];
+ V.innerHTML=`<div class="card em" style="display:grid;gap:12px"><div class="lead">지금 흔들리면</div>${how(f.pic,f.t)}<b style="font-size:25px;line-height:1.4;word-break:keep-all">${f.t}</b></div>
+  <h2 class="grp">어디에 계세요?</h2>
+  <div class="ftiles">${QUAKE.map((q,i)=>`<button class="ftile" data-q="${i}">${how(q.pic,'')}<b>${q.tile}</b></button>`).join('')}</div>
+  <div class="tip">다친 사람이 있거나 불이 나면 119에 거세요.</div>
+  <a class="tel" style="background:var(--red)" href="tel:119"><span><strong>119</strong><br>구급차 · 불</span></a>
+  <button class="btn" id="quakeCard">일본어로 물어보기 (크게 보여주기)</button><a class="btn" href="#sos">긴급 도움 · 한국어 상담 전화</a>`;
+ V.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>openGuide({title:'지진이 나면',steps:QUAKE,i:+b.dataset.q})));
+ $('quakeCard').addEventListener('click',()=>openBig(PH['지진'].list,0,'지진'));}
+
 // ===== 5. 출발 전 준비 =====
 function vPrep(){const PREP=prepList(); // 공통 준비 + 도시별 준비
  const done=PREP.filter((_,i)=>st.prep.includes(i)).length;head('출발 전 준비','위에서부터 하나씩 해 보세요.');
  V.innerHTML=`<div style="display:grid;gap:8px"><b style="color:var(--brand)">${PREP.length}개 중 ${done}개 끝났어요</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${PREP.length}" aria-valuenow="${done}"><i style="width:${done/PREP.length*100}%"></i></div></div>
   <div class="card" style="display:grid;gap:10px"><b style="font-size:21px">✈ 공항에 도착하면</b><div>내려서 호텔까지 가는 순서예요.</div><button class="btn" id="goArrive">순서대로 보기</button></div>
+  <div class="card" style="display:grid;gap:10px"><b style="font-size:21px">🏨 호텔 체크인</b><div>여권, 숙박세, 보증금을 그림으로 알려 드려요.</div><button class="btn" id="goCheckin">순서대로 보기</button></div>
+  <div class="card" style="display:grid;gap:10px"><b style="font-size:21px">⚠ 지진이 나면</b><div>일본은 지진이 잦아요. 떠나기 전에 한 번 봐 두세요.</div><a class="btn" href="#quake">행동 방법 보기</a></div>
   ${PREP.map(([t,d],i)=>{const ok=st.prep.includes(i);return `<div class="step ${ok?'done':''}"><div class="n">${i+1}</div><div><b>${t}</b><p>${d}</p><div class="acts2"><button class="btn small" data-g="${i}" aria-label="${t} 자세히 보기">자세히 보기</button><button class="btn small ${ok?'':'main'}" data-p="${i}" aria-pressed="${ok}">${ok?'완료했어요 ✓ (되돌리기)':'다 했어요'}</button></div></div></div>`;}).join('')}
   <p class="foot">ⓒ 2026 신동윤(동동) · 여행브로셔<br>무단 복제·배포를 금지해요.</p>`;
- $('goArrive').addEventListener('click',openArrive);
+ $('goArrive').addEventListener('click',openArrive);$('goCheckin').addEventListener('click',openCheckin);
  V.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>openPrep(+b.dataset.g)));
  V.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;st.prep=st.prep.includes(i)?st.prep.filter(x=>x!==i):[...st.prep,i];save();vPrep();}));}
 
@@ -276,18 +291,21 @@ function vPrep(){const PREP=prepList(); // 공통 준비 + 도시별 준비
 let gd={title:'',steps:[],i:0}; // title 제목, steps 단계들, i 지금 단계, prep 준비 번호(공항 안내면 없음)
 function openGuide(g){gd={i:0,...g};showGuide();$('guide').classList.remove('hide');document.body.style.overflow='hidden';$('gClose').focus();}
 function openPrep(n){const [title,,steps]=prepList()[n];openGuide({title,steps,prep:n});}
+function openCheckin(){openGuide({title:'호텔 체크인',steps:CHECKIN.map(x=>x==='TAX'?city().tax:x)});} // 'TAX' 자리에 그 도시의 숙박세를 넣음
 function openArrive(){openGuide({title:'공항에 도착하면',steps:[...ARRIVE,...city().arrive,ARRIVE_END]});}
 // 다른 사이트에서 찾을 버튼을 그림으로 보여 줌 (진짜 버튼으로 착각하지 않게 점선 상자 + 설명을 붙임)
 function showBtn(b,where='사이트'){return `<div class="gb"><small>${where}에서 이걸 찾으세요</small><div>${b[1]?`<span>${b[0]}</span><b class="sel">${b[1]}</b>`:`<b>${b[0]}</b>`}</div></div>`;}
 function showGuide(){const x=gd.steps[gd.i],o=typeof x==='string'?{t:x}:x,last=gd.i===gd.steps.length-1,isPrep=gd.prep!==undefined;
  $('gTitle').textContent=gd.title;
  $('gBody').innerHTML=`<div class="gn">${gd.i+1} / ${gd.steps.length}</div>
-  ${o.sign?`<div class="gs"><span class="jp" lang="ja">${o.sign[0]}</span><small>${o.sign[1]}</small></div>`:''}<div class="gt">${o.t}</div>
+  ${o.sign?`<div class="gs"><span class="jp" lang="ja">${o.sign[0]}</span><small>${o.sign[1]}</small></div>`:''}${o.pic?how(o.pic,o.t):''}<div class="gt">${o.t}</div>
+  ${o.table?`<table class="gtb">${o.table.map((r,n)=>`<tr>${r.map(c=>n?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table>`:''}
   ${o.show?showBtn(o.show,o.where):''}
   ${o.link?`<a class="btn main" href="${o.link[1]}" target="_blank" rel="noopener">${o.link[0]}</a>`:''}
   ${o.s?`<div class="gsm">${o.s}</div>`:''}
+  ${o.card?`<button class="btn" id="gCard">일본어로 크게 보여주기</button>`:''}
   ${isPrep&&(gd.i===0||o.ask)?'<button class="say" id="gAsk">가족에게 부탁하기</button><div class="br" id="gMsg" role="status" style="font-size:16px"></div>':''}`;
- $('gBody').scrollTop=0;$('gAsk')?.addEventListener('click',askFamily);
+ $('gBody').classList.toggle('haspic',!!o.pic);$('gBody').scrollTop=0;$('gCard')?.addEventListener('click',()=>openBig([o.card],0,gd.title));$('gAsk')?.addEventListener('click',askFamily);
  $('gPrev').disabled=gd.i===0;$('gNext').textContent=!last?'다음 ▶':isPrep?'다 했어요 ✓':'끝내기';}
 function closeGuide(){$('guide').classList.add('hide');document.body.style.overflow='';}
 // 준비 내용을 카톡·문자로 보내기. 보낼 사람은 휴대폰의 공유 창에서 직접 골라요 (개인정보는 넣지 않음)
@@ -298,7 +316,7 @@ $('gClose').addEventListener('click',closeGuide);
 $('gPrev').addEventListener('click',()=>{if(gd.i>0){gd.i--;showGuide();}});
 $('gNext').addEventListener('click',()=>{if(gd.i<gd.steps.length-1){gd.i++;showGuide();return;}
  if(gd.prep!==undefined&&!st.prep.includes(gd.prep)){st.prep=[...st.prep,gd.prep];save();vPrep();}closeGuide();});
-addEventListener('keydown',e=>{if($('guide').classList.contains('hide'))return;if(e.key==='Escape')closeGuide();if(e.key==='ArrowLeft')$('gPrev').click();if(e.key==='ArrowRight'&&gd.i<gd.steps.length-1)$('gNext').click();});
+addEventListener('keydown',e=>{if($('guide').classList.contains('hide')||!$('big').classList.contains('hide'))return;if(e.key==='Escape')closeGuide();if(e.key==='ArrowLeft')$('gPrev').click();if(e.key==='ArrowRight'&&gd.i<gd.steps.length-1)$('gNext').click();});
 
 // ===== 6. 메뉴판 =====
 let menuCat=Object.keys(menus())[0];
@@ -376,7 +394,7 @@ $('zFit').addEventListener('click',()=>zoomTo(0));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').classList.contains('hide'))closeZoom();});
 
 // ===== 화면 바꾸기 (주소 # 기준) =====
-const VIEWS={today:vToday,cards:vCards,sos:vSos,prep:vPrep,menu:vMenu,setup:vSetup};
+const VIEWS={today:vToday,cards:vCards,sos:vSos,quake:vQuake,prep:vPrep,menu:vMenu,setup:vSetup};
 function route(){cvG='';closeBig();closeAlg();closeGuide();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'setup';
  VIEWS[v]();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('sosBtn').classList.toggle('hide',v==='sos'||v==='setup');document.querySelector('.tabs').classList.toggle('hide',v==='setup');$('setupBar').classList.toggle('hide',v!=='setup');scrollTo(0,0);}
 addEventListener('hashchange',route);route();

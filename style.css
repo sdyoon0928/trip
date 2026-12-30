@@ -187,3 +187,18 @@ select.in{appearance:auto}
 #alg .res{color:#fff;background:#1F3A5F;border-color:#1F3A5F}#alg .res.no{background:var(--red);border-color:var(--red)}
 #alg .res b{font-size:34px;font-weight:900;line-height:1.3}#alg .res p{margin:0;font-size:21px;font-weight:700}
 .big .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+/* ========== 5. 행동 그림 (지진 · 호텔 · 입국카드) ========== */
+.how-pic{border-radius:14px;overflow:hidden;background:#FBF0DA}
+.how-pic svg{display:block;width:100%;height:auto;font-family:'Noto Sans KR',system-ui,sans-serif}
+.ftile{align-content:start}.ftile .how-pic{margin-bottom:6px}.ftile b{word-break:keep-all}
+#guide .haspic{gap:12px;padding:14px 16px;align-content:start}
+#guide .how-pic{width:100%;max-width:400px;justify-self:center}
+#guide .haspic .gt{font-size:clamp(22px,6vw,28px);line-height:1.4}
+/* 작은 표 (숙박세) */
+.gtb{width:100%;border-collapse:collapse;font-size:18px}
+.gtb th{font-size:16px;color:var(--soft);font-weight:500}
+.gtb th,.gtb td{padding:7px 6px;border-bottom:2px solid var(--line);text-align:left}
+.gtb td:last-child{font-weight:900;color:var(--brand);white-space:nowrap}.gtb th:last-child{white-space:nowrap}
+.quakebtn{background:#FFD84D;border-color:#2A211B;color:#2A211B;font-size:22px;font-weight:900;min-height:64px}
+#big{z-index:50} /* 한 단계씩 보기(#guide) 위에서도 크게 보이게 */

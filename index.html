@@ -21,7 +21,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="여행브로셔">
 <title>여행브로셔</title>
-<meta name="claude:search" content="처음 일본 자유여행을 가는 어르신과 초보 여행자를 위한 휴대폰용 여행 도우미 웹 앱입니다. 오늘 일정과 지도 길 찾기, 점원에게 화면째 보여 주는 큰 글씨 일본어 카드, 호텔·영사관·110·119를 모은 긴급 화면, 출발 전 준비 목록, 초밥·라멘 메뉴판을 큰 글씨와 큰 버튼으로 보여 줍니다. 여행 회화 카드, 여행 가이드 앱과 비슷합니다.">
+<meta name="claude:search" content="처음 일본 자유여행을 가는 어르신과 초보 여행자를 위한 휴대폰용 여행 도우미 웹 앱입니다. 오늘 일정과 지도 길 찾기, 점원에게 화면째 보여 주는 큰 글씨 일본어 카드, 호텔·영사관·110·119를 모은 긴급 화면, 출발 전 준비 목록, 초밥·라멘 메뉴판, 그림으로 보는 지진 행동 요령과 호텔 체크인 순서를 큰 글씨와 큰 버튼으로 보여 줍니다. 여행 회화 카드, 여행 가이드 앱과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -180,7 +180,8 @@
 <template id="food-karaage"><svg viewBox="0 0 200 120" stroke="#2A211B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="100" cy="110" rx="58" ry="5" fill="#E3CFA6" stroke="none"/><g fill="#D98A35"><path d="M54 52c-4-12 6-22 18-20 12 0 18 10 14 20-3 12-28 12-32 0Z"/><path d="M114 52c-4-12 4-22 16-21 14 0 20 10 16 21-4 12-28 12-32 0Z"/><path d="M82 38c-4-12 6-22 18-21 14 0 22 10 17 21-4 12-31 12-35 0Z"/><path d="M72 62c-4-12 6-20 16-19 12 0 18 9 14 19-3 12-27 12-30 0Z"/><path d="M100 62c-4-12 6-20 16-19 12 0 18 9 14 19-3 12-27 12-30 0Z"/></g><path d="M62 42c3-4 7-5 11-4M92 28c3-4 9-5 13-3M124 40c3-4 8-4 12-2M80 53c3-4 7-4 11-3M108 53c3-4 7-4 11-3" fill="none" stroke="#F2BE6E" stroke-width="3.5"/><path d="M106 34l3 1M76 46l2 2M138 48l2 2M92 60l3 1M120 60l3 1" stroke="#A65F1E" stroke-width="3"/><path d="M46 60h108l-10 44c-1 3-3 5-6 5H62c-3 0-5-2-6-5Z" fill="#C9573A"/><path d="M50 74h100" stroke="#F4C35A" stroke-width="5"/><path d="M136 12 112 44" stroke="#C08544" stroke-width="4"/></svg></template>
 <template id="food-nikuman"><svg viewBox="0 0 200 120" stroke="#2A211B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="100" cy="107" rx="72" ry="6" fill="#E3CFA6" stroke="none"/><path d="M44 100h112l-6 6H50Z" fill="#FFFDF8"/><path d="M42 84c-2-30 24-54 58-54s60 24 58 54c-1 12-10 17-24 17H66c-14 0-23-5-24-17Z" fill="#FFF6E4"/><path d="M100 32c-4 8-14 14-24 17M100 32c-1 10-4 18-9 25M100 32c2 10 5 18 11 24M100 32c5 8 14 13 24 16M100 32c-10 2-20 6-28 12M100 32c10 2 20 6 28 12" fill="none" stroke="#D9C49C" stroke-width="2.5"/><circle cx="100" cy="32" r="4" fill="#F3E2BD"/><path d="M54 80c1-10 5-17 11-22" fill="none" stroke="#FFFFFF" stroke-width="5"/><path d="M82 20c-5-5 5-7 0-13M100 20c-5-5 5-7 0-13M118 20c-5-5 5-7 0-13" fill="none" stroke="#C9B48E" stroke-width="2.5"/></svg></template>
 
-<!-- 순서 중요: 내용(data.js)을 먼저 읽고 기능(app.js)을 읽어요 -->
+<!-- 순서 중요: 그림(pics.js) → 내용(data.js) → 기능(app.js) 순서로 읽어요 -->
+<script src="pics.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
