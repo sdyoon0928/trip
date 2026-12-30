@@ -14,13 +14,13 @@
 | 폴더·파일 | 내용 | GitHub에 올림 |
 |---|---|---|
 | `index.html`, `style.css`, `pics.js`, `data.js`, `app.js`, `manifest.webmanifest`, `sw.js`, `icons/` | 여행짝꿍 **웹 앱** (GitHub Pages로 바로 열림) | ✅ |
-| `planning_보관/` | 기획서 초안, 자료조사 요약 | ❌ 아이디어 보호를 위해 컴퓨터에만 보관 (`.gitignore`) |
+| `planning_보관/` | 기획서, 실행 계획서, 자료조사 요약 | ❌ 아이디어 보호를 위해 컴퓨터에만 보관 (`.gitignore`) |
 | `design/` | Figma 화면 디자인 링크와 미리보기 | ✅ |
 | `brochure/` | 오사카 4박 5일 브로셔 원본 (PDF·HTML·모바일 페이지·디자인 원본·만든 스크립트) | ❌ 개인정보가 있어 컴퓨터에만 보관 (`.gitignore`) |
 
 ## 관련 링크
 
-- Claude에서 본 웹 앱 시제품: https://claude.ai/artifact/YCPVvSb2ZXJtz6NnGaDKxt
+- Claude에서 본 웹 앱 시제품: https://claude.ai/artifact/YB9EwMeXUK9NYic4s8eKeT
 
 ---
 
