@@ -1,4 +1,6 @@
-# trip — 여행브로셔
+# trip — 여행짝꿍
+
+> 2026-12-30에 이름을 「여행브로셔」에서 「여행짝꿍」으로 바꿨어요.
 
 ⓒ 2026 신동윤(동동). 모든 권리 보유 (All rights reserved)
 
@@ -11,7 +13,7 @@
 
 | 폴더·파일 | 내용 | GitHub에 올림 |
 |---|---|---|
-| `index.html`, `style.css`, `pics.js`, `data.js`, `app.js`, `manifest.webmanifest`, `sw.js`, `icons/` | 여행브로셔 **웹 앱** (GitHub Pages로 바로 열림) | ✅ |
+| `index.html`, `style.css`, `pics.js`, `data.js`, `app.js`, `manifest.webmanifest`, `sw.js`, `icons/` | 여행짝꿍 **웹 앱** (GitHub Pages로 바로 열림) | ✅ |
 | `planning_보관/` | 기획서 초안, 자료조사 요약 | ❌ 아이디어 보호를 위해 컴퓨터에만 보관 (`.gitignore`) |
 | `design/` | Figma 화면 디자인 링크와 미리보기 | ✅ |
 | `brochure/` | 오사카 4박 5일 브로셔 원본 (PDF·HTML·모바일 페이지·디자인 원본·만든 스크립트) | ❌ 개인정보가 있어 컴퓨터에만 보관 (`.gitignore`) |

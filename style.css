@@ -1,4 +1,4 @@
-/* 여행브로셔 디자인 — ⓒ 2026 신동윤(동동)
+/* 여행짝꿍 디자인 — ⓒ 2026 신동윤(동동)
    색을 바꾸려면 바로 아래 --brand(주황), --navy(남색), --red(긴급) 값을 고치세요.
    light-dark(밝은 화면 색, 어두운 화면 색) 순서예요. */
 
@@ -202,3 +202,15 @@ select.in{appearance:auto}
 .gtb td:last-child{font-weight:900;color:var(--brand);white-space:nowrap}.gtb th:last-child{white-space:nowrap}
 .quakebtn{background:#FFD84D;border-color:#2A211B;color:#2A211B;font-size:22px;font-weight:900;min-height:64px}
 #big{z-index:50} /* 한 단계씩 보기(#guide) 위에서도 크게 보이게 */
+
+/* ========== 6. 로고 · 첫 화면 ========== */
+.app{position:relative}
+.brand{position:absolute;left:24px;top:24px;display:flex;align-items:center;gap:10px;font:24px/1 'Jua','Noto Sans KR',sans-serif;color:var(--navy)}
+.brand svg{width:44px;height:44px}
+.wel{display:grid;justify-items:center;align-content:center;gap:12px;min-height:calc(100dvh - 40px);padding:24px 0;text-align:center}
+.wel svg{width:min(44vw,180px);height:min(44vw,180px)}
+.wel h2{margin:10px 0 0;font:400 58px/1.1 'Jua','Noto Sans KR',sans-serif;color:var(--navy)}
+.wel p{margin:0;font-size:23px;font-weight:700;color:var(--brand)}
+.wel ul{list-style:none;margin:18px 0 14px;padding:0;display:grid;gap:10px;font-size:20px}
+.wel .btn{min-height:66px;font-size:23px}
+.app:has(.wel){padding-bottom:0} /* 첫 화면에는 아래 메뉴가 없어서 빈칸도 없앰 */

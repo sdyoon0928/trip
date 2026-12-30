@@ -1,4 +1,4 @@
-// 여행브로셔 기능 — ⓒ 2026 신동윤(동동)
+// 여행짝꿍 기능 — ⓒ 2026 신동윤(동동)
 // 버튼을 눌렀을 때의 동작과 화면을 그리는 코드예요. 글과 문장은 data.js, 모양은 style.css에 있어요.
 // data.js가 먼저 읽혀야 해서, index.html에서 data.js → app.js 순서를 바꾸지 마세요.
 {
@@ -38,7 +38,7 @@ const WK='일월화수목금토';
 const dayLabel=n=>{if(!st.start)return n+'일째';const d=pd(st.start);d.setDate(d.getDate()+n-1);return `${d.getMonth()+1}월 ${d.getDate()}일 (${WK[d.getDay()]})`;};
 function todayIndex(){if(!st.start)return 1;const t=new Date();t.setHours(0,0,0,0);const i=Math.round((t-pd(st.start))/864e5)+1;return i>=1&&i<=dayCount()?i:1;}
 const V=$('view');
-function head(t,d){$('hTitle').textContent=t;$('hDesc').textContent=d;document.title=t+' · 여행브로셔';}
+function head(t,d){$('hTitle').textContent=t;$('hDesc').textContent=d;document.title=t+' · 여행짝꿍';}
 
 // ===== 크게 보여주기 =====
 let deck=[],pos=0;
@@ -59,6 +59,12 @@ $('bigSay').addEventListener('click',async()=>{$('bigMsg').textContent='';
   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(deck[pos][0].replace(/\n/g,''));u.voice=jaVoice;u.lang=jaVoice.lang;u.rate=.85;speechSynthesis.speak(u);}
  catch(e){$('bigMsg').textContent='이 화면에서는 소리를 낼 수 없어요.';}});
 addEventListener('keydown',e=>{if($('big').classList.contains('hide'))return;if(e.key==='Escape'){closeBig();e.stopImmediatePropagation();}if(e.key==='ArrowLeft')$('bigPrev').click();if(e.key==='ArrowRight')$('bigNext').click();});
+
+// ===== 0. 첫 화면 (처음 켠 사람에게만 보여요. 한 번 저장하면 바로 「오늘」이 열려요) =====
+function vWelcome(){head('여행짝꿍','');document.title='여행짝꿍';
+ V.innerHTML=`<div class="wel"><svg role="img" aria-label="웃는 얼굴의 지도 핀 로고"><use href="#logo"/></svg><h2>여행짝꿍</h2><p>보여 주면 통하는 여행</p>
+  <ul><li><b>오늘 일정</b>을 큰 글씨로 봐요</li><li>일본어 문장을 <b>보여 주기만</b> 해요</li><li>급할 때 <b>도움받을 곳</b>을 찾아요</li></ul>
+  <a class="btn main" href="#setup">시작하기</a></div>`;}
 
 // ===== 1. 시작 설정 =====
 function vSetup(){head('여행 준비를 시작해요','세 가지만 적어 두면 돼요. 나중에 바꿀 수 있어요.');
@@ -282,7 +288,7 @@ function vPrep(){const PREP=prepList(); // 공통 준비 + 도시별 준비
   <div class="card" style="display:grid;gap:10px"><b style="font-size:21px">🏨 호텔 체크인</b><div>여권, 숙박세, 보증금을 그림으로 알려 드려요.</div><button class="btn" id="goCheckin">순서대로 보기</button></div>
   <div class="card" style="display:grid;gap:10px"><b style="font-size:21px">⚠ 지진이 나면</b><div>일본은 지진이 잦아요. 떠나기 전에 한 번 봐 두세요.</div><a class="btn" href="#quake">행동 방법 보기</a></div>
   ${PREP.map(([t,d],i)=>{const ok=st.prep.includes(i);return `<div class="step ${ok?'done':''}"><div class="n">${i+1}</div><div><b>${t}</b><p>${d}</p><div class="acts2"><button class="btn small" data-g="${i}" aria-label="${t} 자세히 보기">자세히 보기</button><button class="btn small ${ok?'':'main'}" data-p="${i}" aria-pressed="${ok}">${ok?'완료했어요 ✓ (되돌리기)':'다 했어요'}</button></div></div></div>`;}).join('')}
-  <p class="foot">ⓒ 2026 신동윤(동동) · 여행브로셔<br>무단 복제·배포를 금지해요.</p>`;
+  <p class="foot">ⓒ 2026 신동윤(동동) · 여행짝꿍<br>무단 복제·배포를 금지해요.</p>`;
  $('goArrive').addEventListener('click',openArrive);$('goCheckin').addEventListener('click',openCheckin);
  V.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>openPrep(+b.dataset.g)));
  V.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;st.prep=st.prep.includes(i)?st.prep.filter(x=>x!==i):[...st.prep,i];save();vPrep();}));}
@@ -394,9 +400,10 @@ $('zFit').addEventListener('click',()=>zoomTo(0));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').classList.contains('hide'))closeZoom();});
 
 // ===== 화면 바꾸기 (주소 # 기준) =====
-const VIEWS={today:vToday,cards:vCards,sos:vSos,quake:vQuake,prep:vPrep,menu:vMenu,setup:vSetup};
-function route(){cvG='';closeBig();closeAlg();closeGuide();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'setup';
- VIEWS[v]();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('sosBtn').classList.toggle('hide',v==='sos'||v==='setup');document.querySelector('.tabs').classList.toggle('hide',v==='setup');$('setupBar').classList.toggle('hide',v!=='setup');scrollTo(0,0);}
+const VIEWS={today:vToday,cards:vCards,sos:vSos,quake:vQuake,prep:vPrep,menu:vMenu,setup:vSetup,welcome:vWelcome};
+function route(){cvG='';closeBig();closeAlg();closeGuide();closeZoom();let v=location.hash.slice(1);if(!VIEWS[v])v=st.setup?'today':'welcome';
+ const w=v==='welcome';document.querySelector('header.top').classList.toggle('hide',w);$('brand').classList.toggle('hide',w); // 첫 화면은 큰 로고만 보여 줌
+ VIEWS[v]();document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('sosBtn').classList.toggle('hide',v==='sos'||v==='setup'||w);document.querySelector('.tabs').classList.toggle('hide',v==='setup'||w);$('setupBar').classList.toggle('hide',v!=='setup');scrollTo(0,0);}
 addEventListener('hashchange',route);route();
 // 인터넷 없이도 열리도록 오프라인 도우미 등록 (웹 주소로 열었을 때만)
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}

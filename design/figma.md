@@ -1,6 +1,6 @@
 # 화면 디자인 (Figma) — v1.15
 
-- 파일: [여행브로셔](https://www.figma.com/design/D7DhR3MFV6cXxBJGNcmMbl)
+- 파일: [여행브로셔 (여행짝꿍의 옛 이름)](https://www.figma.com/design/D7DhR3MFV6cXxBJGNcmMbl)
 
 | 페이지 | 내용 |
 |---|---|
